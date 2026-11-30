@@ -1,9 +1,12 @@
-name: Multi-Forex Automated Quant Cycle
+﻿name: Multi-Forex Automated Quant Cycle
 
 on:
   schedule:
     - cron: '*/15 * * * 1-5'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: quant-cycle
@@ -31,7 +34,7 @@ jobs:
       - name: Download & Install Exness MT5 Terminal
         shell: powershell
         run: |
-          Write-Host "🚀 Downloading Exness MT5 Setup via Insecure Curl (Bypassing Expired Cert)..." -ForegroundColor Green
+          Write-Host "ðŸš€ Downloading Exness MT5 Setup via Insecure Curl (Bypassing Expired Cert)..." -ForegroundColor Green
           $url = "https://download.mql5.com/cdn/web/exness.technologies.ltd/mt5/exness5setup.exe"
           $output = "exness5setup.exe"
 
@@ -40,13 +43,13 @@ jobs:
 
           if (Test-Path $output) {
               $fileSize = (Get-Item $output).Length / 1MB
-              Write-Host ("✅ Download Complete: {0:N2} MB verified." -f $fileSize) -ForegroundColor Green
+              Write-Host ("âœ… Download Complete: {0:N2} MB verified." -f $fileSize) -ForegroundColor Green
           } else {
-              Write-Error "❌ Download failed: exness5setup.exe was not generated."
+              Write-Error "âŒ Download failed: exness5setup.exe was not generated."
               exit 1
           }
 
-          Write-Host "⚙️ Installing MetaTrader 5 silently..." -ForegroundColor Green
+          Write-Host "âš™ï¸ Installing MetaTrader 5 silently..." -ForegroundColor Green
           Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
           Start-Sleep -Seconds 10
 
@@ -100,7 +103,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Continue"
           git config user.name "FQRE-Cloud-Runner"
-          git config user.email "bot@://github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f live_account_snapshot.json trade_log.csv fqre_rich_audit.csv *> $null
           $changes = git diff --cached --name-only
           if ($changes) {
@@ -108,3 +111,4 @@ jobs:
             git push origin master *> $null
           }
           exit 0
+
