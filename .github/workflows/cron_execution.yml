@@ -1,4 +1,4 @@
-﻿name: Multi-Forex Automated Quant Cycle
+name: Multi-Forex Automated Quant Cycle
 
 on:
   schedule:
@@ -34,22 +34,9 @@ jobs:
       - name: Download & Install Exness MT5 Terminal
         shell: powershell
         run: |
-          Write-Host "ðŸš€ Downloading Exness MT5 Setup via Insecure Curl (Bypassing Expired Cert)..." -ForegroundColor Green
           $url = "https://download.mql5.com/cdn/web/exness.technologies.ltd/mt5/exness5setup.exe"
-          $output = "exness5setup.exe"
-
-          # -k / --insecure bypasses SEC_E_CERT_EXPIRED errors on host CDN
-          curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o $output
-
-          if (Test-Path $output) {
-              $fileSize = (Get-Item $output).Length / 1MB
-              Write-Host ("âœ… Download Complete: {0:N2} MB verified." -f $fileSize) -ForegroundColor Green
-          } else {
-              Write-Error "âŒ Download failed: exness5setup.exe was not generated."
-              exit 1
-          }
-
-          Write-Host "âš™ï¸ Installing MetaTrader 5 silently..." -ForegroundColor Green
+          curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o "exness5setup.exe"
+          if (-not (Test-Path "exness5setup.exe")) { throw "Download failed: exness5setup.exe not found" }
           Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
           Start-Sleep -Seconds 10
 
@@ -64,29 +51,20 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          $mt5Path = Get-ChildItem -Path "C:\Program Files" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue |
-              Select-Object -ExpandProperty FullName -First 1
-
+          $mt5Path = Get-ChildItem -Path "C:\Program Files" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName -First 1
           if (-not $mt5Path) { throw "terminal64.exe not found after install" }
-          Write-Host "Found MT5 terminal: $mt5Path"
           $env:MT5_PATH = $mt5Path
-
           Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
           Start-Sleep -Seconds 3
-
           $mt5Dir = Split-Path -Path $mt5Path -Parent
           $configPath = Join-Path -Path $mt5Dir -ChildPath "config.ini"
-
           "[Common]" | Out-File -FilePath $configPath -Encoding ascii
           "Login=$env:EXNESS_MT5_LOGIN" | Out-File -FilePath $configPath -Encoding ascii -Append
           "Password=$env:EXNESS_MT5_PASSWORD" | Out-File -FilePath $configPath -Encoding ascii -Append
           "Server=$env:EXNESS_MT5_SERVER" | Out-File -FilePath $configPath -Encoding ascii -Append
           "EnableNews=0" | Out-File -FilePath $configPath -Encoding ascii -Append
-
-          Write-Host "Launching MT5 Terminal from: $mt5Path"
           Start-Process -FilePath $mt5Path -ArgumentList "/config:`"$configPath`" /portable"
           Start-Sleep -Seconds 30
-
           python multi_forex_quant_bot.py
 
       - name: Upload Trade Log
@@ -103,7 +81,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Continue"
           git config user.name "FQRE-Cloud-Runner"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "actions-bot@noreply.local"
           git add -f live_account_snapshot.json trade_log.csv fqre_rich_audit.csv *> $null
           $changes = git diff --cached --name-only
           if ($changes) {
@@ -111,4 +89,3 @@ jobs:
             git push origin master *> $null
           }
           exit 0
-
