@@ -1,4 +1,4 @@
-name: Multi-Forex Automated Quant Cycle
+﻿name: Multi-Forex Automated Quant Cycle
 
 on:
   schedule:
@@ -86,6 +86,6 @@ jobs:
           $changes = git diff --cached --name-only
           if ($changes) {
             git commit -m "chore(telemetry): automated 24/7 cloud MT5 snapshot & audit sync" *> $null
-            git push origin master *> $null
+            git pull --rebase origin master; git push origin master
           }
           exit 0
