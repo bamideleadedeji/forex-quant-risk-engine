@@ -33,7 +33,7 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events):
         pass
     for ev in cycle_events:
         if any(k in ev for k in ("FILLED", "BREACH", "BREAK-EVEN", "TRAILED", "WEEKEND")):
-            send_email_alert(f"[FQRE v3.2 Alert] {ev[:60]}", f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}")
+            send_email_alert(f"[FQRE v3.3 Alert] {ev[:60]}", f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}")
 
 
 def run_fqre_cycle():
@@ -53,7 +53,7 @@ def run_fqre_cycle():
         return
 
     positions = list(mt5.positions_get() or [])
-    logger.info(f"[FQRE v3.2] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | Open: {len(positions)}/2")
+    logger.info(f"[FQRE v3.3] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | Open: {len(positions)}/3")
 
     # Step 1: Friday >= 18:30 UTC Weekend Flat Protection
     if now_utc.weekday() == 4 and (now_utc.hour > 18 or (now_utc.hour == 18 and now_utc.minute >= 30)) and positions:
@@ -123,10 +123,11 @@ def run_fqre_cycle():
             events.append(f"{sym} FILLED {sig['signal']} {lots} lots @ {exec_res['price']} | SL: {exec_res['sl']} | TP: {exec_res['tp']}")
             positions = list(mt5.positions_get() or [])
 
-    logger.info("[COMPLETE] FQRE v3.2 profit-lock cycle finished cleanly.")
+    logger.info("[COMPLETE] FQRE v3.3 profit-lock cycle finished cleanly.")
     _sync_snapshot_and_notify(acc, list(mt5.positions_get() or []), events)
     mt5.shutdown()
 
 
 if __name__ == "__main__":
     run_fqre_cycle()
+

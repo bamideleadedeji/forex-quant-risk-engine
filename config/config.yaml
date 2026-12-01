@@ -11,6 +11,8 @@ symbols:
   - "AUDUSDm"
   - "USDCADm"
   - "USDCHFm"
+  - "EURJPYm"
+  - "GBPJPYm"
 
 risk:
   risk_per_trade_pct: 0.0035
@@ -24,4 +26,5 @@ risk:
   min_adx_trend: 21.0
   news_blackout_minutes: 60
   friday_cutoff_hour_utc: 15
+
 
