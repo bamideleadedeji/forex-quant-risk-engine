@@ -82,10 +82,11 @@ jobs:
           $ErrorActionPreference = "Continue"
           git config user.name "FQRE-Cloud-Runner"
           git config user.email "actions-bot@noreply.local"
-          git add -f live_account_snapshot.json trade_log.csv fqre_rich_audit.csv *> $null
+          git pull --rebase --autostash origin master; git add -f live_account_snapshot.json trade_log.csv fqre_rich_audit.csv *> $null
           $changes = git diff --cached --name-only
           if ($changes) {
             git commit -m "chore(telemetry): automated 24/7 cloud MT5 snapshot & audit sync" *> $null
-            git pull --rebase origin master; git push origin master
+            git push origin master
           }
           exit 0
+
