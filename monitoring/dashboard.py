@@ -14,19 +14,20 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from analytics.performance import summarize_closed_deals
+from analytics.performance import summarize_closed_deals, summarize_by_symbol
 
 if not st.session_state.get("_fqre_page_configured"):
     st.set_page_config(page_title="Forex Quant Risk Engine (FQRE v3.4)", page_icon="📈", layout="wide")
     st.session_state["_fqre_page_configured"] = True
 
 st.title("📈 Forex Quant Risk Engine (FQRE v3.4) — Quant Research & Risk Control House")
-st.caption("Wilder Dual-Regime Engine • Exness Account #81908061 • 8 Pairs (Majors + JPY Crosses) • 0.25% Risk • 4-Slot & USD Correlation Guards")
+st.caption("Wilder Dual-Regime Engine • Exness Account #81908061 • Priority 8-Pair Scan • Drawdown-Adaptive Sizing • Correlation & FF News Guards")
 st.divider()
 
 snapshot_path = os.path.join(ROOT_DIR, "live_account_snapshot.json")
 live_mt5 = None
 mode_banner = None
+sym_perf_df = pd.DataFrame()
 
 # 1. Try Direct Local MT5 Terminal First
 try:
@@ -35,8 +36,18 @@ try:
         acc = mt5.account_info()
         pos = list(mt5.positions_get() or [])
         deals = mt5.history_deals_get(0, 2147483647) or []
-        closed_rows = [{"profit": d.profit, "symbol": d.symbol, "volume": d.volume} for d in deals if getattr(d, "entry", 0) == 1]
-        stats = summarize_closed_deals(pd.DataFrame(closed_rows), initial_balance=10000.0)
+        closed_rows = [
+            {
+                "profit": float(d.profit) + float(getattr(d, "swap", 0.0)) + float(getattr(d, "commission", 0.0)),
+                "symbol": d.symbol,
+                "volume": float(d.volume),
+            }
+            for d in deals
+            if getattr(d, "entry", 0) == 1 and getattr(d, "symbol", "")
+        ]
+        closed_df = pd.DataFrame(closed_rows)
+        stats = summarize_closed_deals(closed_df, initial_balance=10000.0)
+        sym_perf_df = summarize_by_symbol(closed_df)
         live_mt5 = {
             "updated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
             "login": acc.login,
@@ -93,10 +104,14 @@ log_txt = os.path.join(ROOT_DIR, "bot_execution.log")
 rich_df = pd.read_csv(rich_csv) if os.path.exists(rich_csv) else pd.DataFrame()
 legacy_df = pd.read_csv(legacy_csv) if os.path.exists(legacy_csv) else pd.DataFrame()
 
+if sym_perf_df.empty and not legacy_df.empty and "Symbol" in legacy_df.columns and "PnL_USD" in legacy_df.columns:
+    closed_leg = legacy_df.dropna(subset=["PnL_USD"]).rename(columns={"Symbol": "symbol", "PnL_USD": "profit"})
+    sym_perf_df = summarize_by_symbol(closed_leg)
+
 tab1, tab2, tab3, tab4 = st.tabs([
     "📌 Open Positions & Exposure",
     "🛡️ Risk Gatekeeper Audit Trail",
-    "📊 Historical Trade Ledger",
+    "📊 Symbol Attribution & Ledger",
     "📜 Live Engine Console Log",
 ])
 
@@ -121,14 +136,17 @@ with tab2:
     else:
         st.info("Risk gatekeeper events will appear here automatically on the next trade signal.")
 
+with tab3:
+    st.subheader("Per-Symbol Attribution (Win Rate, Profit Factor & Net PnL)")
+    if not sym_perf_df.empty:
+        st.dataframe(sym_perf_df, width="stretch")
+        st.plotly_chart(px.bar(sym_perf_df, x="Symbol", y="Net_PnL_$", color="Profit_Factor", title="Realized Net PnL by Currency Pair ($ USD)"), width="stretch")
     if os.path.exists(audit_txt):
-        with st.expander("Executive Quantitative Performance Audit Report"):
+        with st.expander("Executive Quantitative Performance Audit Report (Synced)", expanded=True):
             with open(audit_txt, "r", encoding="utf-8", errors="ignore") as af:
                 st.code(af.read(), language="text")
-
-with tab3:
-    st.subheader("Historical Execution & Fill Ledger (trade_log.csv)")
     if not legacy_df.empty:
+        st.subheader("Historical Execution & Fill Ledger (trade_log.csv)")
         st.dataframe(legacy_df.iloc[::-1], width="stretch")
 
 with tab4:
