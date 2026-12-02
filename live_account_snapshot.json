@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 16:03:01 UTC",
+  "updated_utc": "2026-12-02 16:18:35 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9934.63,
-  "equity": 9918.45,
+  "balance": 9913.93,
+  "equity": 9921.5,
   "peak_equity": 10014.72,
-  "free_margin": 9734.68,
-  "floating_pnl": -16.18,
+  "free_margin": 9731.23,
+  "floating_pnl": 7.57,
   "stats": {
-    "trades": 34,
-    "win_rate_pct": 38.2,
-    "profit_factor": 0.91,
-    "net_pnl": -65.37,
-    "sharpe": -0.18,
+    "trades": 35,
+    "win_rate_pct": 37.1,
+    "profit_factor": 0.88,
+    "net_pnl": -86.07,
+    "sharpe": -0.24,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -219,6 +219,12 @@
       "Symbol": "USDCADm",
       "PnL_USD": 2.39,
       "Equity_USD": 9934.63
+    },
+    {
+      "Trade_No": 35,
+      "Symbol": "GBPJPYm",
+      "PnL_USD": -20.7,
+      "Equity_USD": 9913.93
     }
   ],
   "positions": [
@@ -228,10 +234,10 @@
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 0.84943,
-      "Current": 0.84898,
+      "Current": 0.84954,
       "SL": 0.84779,
       "TP": 0.8527,
-      "PnL_USD": -6.36
+      "PnL_USD": 1.55
     },
     {
       "Ticket": 625532818,
@@ -239,21 +245,10 @@
       "Side": "SELL",
       "Lots": 0.12,
       "Entry": 1.08582,
-      "Current": 1.08542,
-      "SL": 1.08737,
+      "Current": 1.08438,
+      "SL": 1.08562,
       "TP": 1.08271,
-      "PnL_USD": 4.8
-    },
-    {
-      "Ticket": 625625068,
-      "Symbol": "GBPJPYm",
-      "Side": "BUY",
-      "Lots": 0.09,
-      "Entry": 209.72000000000003,
-      "Current": 209.489,
-      "SL": 209.35,
-      "TP": 210.46,
-      "PnL_USD": -12.92
+      "PnL_USD": 17.28
     },
     {
       "Ticket": 625876467,
@@ -261,10 +256,21 @@
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 174.593,
-      "Current": 174.577,
+      "Current": 174.454,
       "SL": 174.309,
       "TP": 175.162,
-      "PnL_USD": -1.19
+      "PnL_USD": -10.37
+    },
+    {
+      "Ticket": 625934729,
+      "Symbol": "USDCADm",
+      "Side": "SELL",
+      "Lots": 0.16,
+      "Entry": 1.42313,
+      "Current": 1.42329,
+      "SL": 1.4250099999999999,
+      "TP": 1.41936,
+      "PnL_USD": -1.8
     }
   ]
 }
