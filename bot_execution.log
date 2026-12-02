@@ -390,3 +390,13 @@
 2026-12-02 12:39:16,162 [INFO] EURJPYm   | Bid: 175.364   | Spread:  1.6p | HOLD (No setup (ADX=19.0, RSI=73.7, H4=NEUTRAL))
 2026-12-02 12:39:16,244 [INFO] GBPJPYm   | Bid: 210.272   | Spread:  2.0p | HOLD (No setup (ADX=17.2, RSI=76.0, H4=BULL))
 2026-12-02 12:39:16,245 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-02 12:54:46,122 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,993.96 | Equity: $9,990.92 | Open: 1/4
+2026-12-02 12:54:48,387 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (11:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (0.03%) -> Portfolio Cap = BLOCKED (Open: 1/4)
+2026-12-02 12:54:50,610 [INFO] GBPUSDm   | FILLED SELL 0.19 lots @ 1.30327 | SL: 1.30458 | TP: 1.30065 | Session/Weekend Filter = PASS (11:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.0p <= 2.2p) -> Drawdown Guard = PASS (0.03%) -> Portfolio Cap = PASS (1/4) -> Correlation Guard = PASS (Same-Dir USD 1/2) -> Margin Guard = PASS
+2026-12-02 12:54:50,750 [INFO] USDJPYm   | Bid: 161.434   | Spread:  1.0p | HOLD (No setup (ADX=29.9, RSI=79.2, H4=BULL))
+2026-12-02 12:54:50,861 [INFO] AUDUSDm   | Bid: 0.66361   | Spread:  0.9p | HOLD (No setup (ADX=15.0, RSI=47.4, H4=BEAR))
+2026-12-02 12:54:50,964 [INFO] USDCADm   | Bid: 1.42462   | Spread:  1.6p | HOLD (No setup (ADX=16.2, RSI=47.1, H4=BEAR))
+2026-12-02 12:54:51,076 [INFO] USDCHFm   | Bid: 0.8487    | Spread:  1.3p | HOLD (No setup (ADX=34.4, RSI=76.2, H4=BULL))
+2026-12-02 12:54:51,189 [INFO] EURJPYm   | Bid: 175.438   | Spread:  1.6p | HOLD (No setup (ADX=19.0, RSI=73.7, H4=NEUTRAL))
+2026-12-02 12:54:51,304 [INFO] GBPJPYm   | Bid: 210.397   | Spread:  2.0p | HOLD (No setup (ADX=17.2, RSI=76.0, H4=BULL))
+2026-12-02 12:54:51,304 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
