@@ -147,7 +147,8 @@ def run_fqre_cycle():
             continue
 
         exec_px = tick.ask if sig["signal"] == "BUY" else tick.bid
-        sl_dist, _, _ = compute_intraday_sl_tp(sym, sig["signal"], exec_px, sig["atr14"], s_info)
+        sl_dist, _, _ = compute_intraday_sl_tp(sym, sig["signal"], exec_px, sig["atr14"], s_info, risk_cfg)
+
         lots = compute_dynamic_lot_size(
             equity=float(acc.equity), sl_distance=sl_dist,
             tick_size=float(s_info.trade_tick_size), tick_value=float(s_info.trade_tick_value),
