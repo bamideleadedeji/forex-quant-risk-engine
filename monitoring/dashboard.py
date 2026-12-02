@@ -219,3 +219,4 @@ with tab4:
         with open(log_txt, "r", encoding="utf-8", errors="ignore") as f:
             st.code("".join(f.readlines()[-80:]), language="text")
 
+
