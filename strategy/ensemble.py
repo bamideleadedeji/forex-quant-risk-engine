@@ -37,6 +37,8 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def generate_ensemble_signal(df: pd.DataFrame, min_adx: float = 20.0, df_h4: pd.DataFrame | None = None) -> dict:
+    if symbol.upper().startswith("EURUSD"):
+        min_adx = max(float(min_adx), 24.0)
     eff_adx = float(min_adx)
     if df.empty or len(df) < 60:
         return {"signal": "HOLD", "confidence": 0.0, "atr14": 0.0, "adx14": 0.0, "rsi": 50.0, "reason": "Insufficient bars"}
@@ -96,3 +98,4 @@ def generate_ensemble_signal(df: pd.DataFrame, min_adx: float = 20.0, df_h4: pd.
                 return {"signal": "SELL", "confidence": conf, "atr14": atr, "adx14": round(adx, 1), "rsi": round(rsi, 1), "reason": f"Pullback SELL (ADX={adx:.1f}, RSI={rsi:.1f}, H4=BEAR)"}
 
     return {"signal": "HOLD", "confidence": 0.0, "atr14": atr, "adx14": round(adx, 1), "rsi": round(rsi, 1), "reason": f"No setup (ADX={adx:.1f}, RSI={rsi:.1f}, H4={h4_bias})"}
+

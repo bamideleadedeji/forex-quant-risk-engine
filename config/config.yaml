@@ -5,14 +5,14 @@ account:
   magic_number: 234000
 
 symbols:
-  - "EURUSDm"
-  - "GBPUSDm"
-  - "USDJPYm"
-  - "AUDUSDm"
-  - "USDCADm"
-  - "USDCHFm"
-  - "EURJPYm"
-  - "GBPJPYm"
+  - GBPUSDm
+  - USDCHFm
+  - USDJPYm
+  - EURJPYm
+  - GBPJPYm
+  - AUDUSDm
+  - USDCADm
+  - EURUSDm
 
 risk:
   risk_per_trade_pct: 0.0025
@@ -25,5 +25,7 @@ risk:
   atr_sl_multiplier: 1.8
   atr_tp_multiplier: 3.6
   min_adx_trend: 20.0
+  eurusd_min_adx: 24.0
   news_blackout_minutes: 60
   friday_cutoff_hour_utc: 15
+

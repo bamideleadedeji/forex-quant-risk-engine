@@ -99,7 +99,7 @@ def run_fqre_cycle():
         mt5.symbol_select(sym, True)
         df_h1 = fetch_ohlcv_bars(sym, timeframe=mt5.TIMEFRAME_H1, count=150)
         df_h4 = fetch_ohlcv_bars(sym, timeframe=mt5.TIMEFRAME_H4, count=100)
-        sig = generate_ensemble_signal(df_h1, min_adx=float(risk_cfg.get("min_adx_trend", 20.0)), df_h4=df_h4)
+        sym_adx = float(risk_cfg.get("eurusd_min_adx", 24.0)) if sym.upper().startswith("EURUSD") else float(risk_cfg.get("min_adx_trend", 20.0)); sig = generate_ensemble_signal(df_h1, min_adx=sym_adx, df_h4=df_h4, symbol=sym)
         tick = mt5.symbol_info_tick(sym)
         s_info = mt5.symbol_info(sym)
         if not tick or not s_info or tick.bid <= 0:
@@ -175,3 +175,4 @@ def run_fqre_cycle():
 
 if __name__ == "__main__":
     run_fqre_cycle()
+
