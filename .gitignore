@@ -13,3 +13,5 @@ ENV/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+news_cache.json
