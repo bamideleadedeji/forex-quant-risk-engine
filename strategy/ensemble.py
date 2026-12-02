@@ -64,12 +64,13 @@ def generate_ensemble_signal(
 ) -> dict:
     eff_min_adx = max(float(min_adx), 24.0) if str(symbol).upper().startswith("EURUSD") else float(min_adx)
 
-    if df_h1 is None or len(df_h1) < 60:
+    if df_h1 is None or len(df_h1) < 62:
         return {"signal": "HOLD", "confidence": 0.0, "atr14": 0.0, "adx14": 0.0, "rsi": 50.0, "reason": "Insufficient H1 bars"}
 
     ind = _compute_indicators(df_h1)
-    last = ind.iloc[-1]
-    prev = ind.iloc[-2]
+    # Use last CLOSED H1 bar (-2) and prior closed bar (-3) to avoid unclosed intra-hour candle flicker
+    last = ind.iloc[-2]
+    prev = ind.iloc[-3]
 
     close = float(last["close"])
     ema20 = float(last["ema20"])
@@ -77,7 +78,7 @@ def generate_ensemble_signal(
     atr14 = float(last["atr14"]) if pd.notna(last["atr14"]) else 0.0
     adx14 = float(last["adx14"]) if pd.notna(last["adx14"]) else 0.0
     rsi = float(last["rsi14"]) if pd.notna(last["rsi14"]) else 50.0
-    h4_dir = _h4_bias(df_h4)
+    h4_dir = _h4_bias(df_h4.iloc[:-1] if df_h4 is not None and len(df_h4) > 56 else df_h4)
 
     if atr14 <= 0:
         return {"signal": "HOLD", "confidence": 0.0, "atr14": 0.0, "adx14": round(adx14, 1), "rsi": round(rsi, 1), "reason": "Zero ATR14"}
@@ -106,3 +107,4 @@ def generate_ensemble_signal(
         "rsi": round(rsi, 1),
         "reason": f"No setup (ADX={adx14:.1f}, RSI={rsi:.1f}, H4={h4_dir})",
     }
+ 
