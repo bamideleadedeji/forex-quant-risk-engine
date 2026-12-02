@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 15:02:34 UTC",
+  "updated_utc": "2026-12-02 16:03:01 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9932.24,
-  "equity": 9943.18,
+  "balance": 9934.63,
+  "equity": 9918.45,
   "peak_equity": 10014.72,
-  "free_margin": 9733.03,
-  "floating_pnl": 10.94,
+  "free_margin": 9734.68,
+  "floating_pnl": -16.18,
   "stats": {
-    "trades": 33,
-    "win_rate_pct": 36.4,
-    "profit_factor": 0.9,
-    "net_pnl": -67.76,
-    "sharpe": -0.19,
+    "trades": 34,
+    "win_rate_pct": 38.2,
+    "profit_factor": 0.91,
+    "net_pnl": -65.37,
+    "sharpe": -0.18,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -213,6 +213,12 @@
       "Symbol": "GBPJPYm",
       "PnL_USD": -20.36,
       "Equity_USD": 9932.24
+    },
+    {
+      "Trade_No": 34,
+      "Symbol": "USDCADm",
+      "PnL_USD": 2.39,
+      "Equity_USD": 9934.63
     }
   ],
   "positions": [
@@ -222,21 +228,10 @@
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 0.84943,
-      "Current": 0.84918,
+      "Current": 0.84898,
       "SL": 0.84779,
       "TP": 0.8527,
-      "PnL_USD": -3.53
-    },
-    {
-      "Ticket": 625532495,
-      "Symbol": "USDCADm",
-      "Side": "SELL",
-      "Lots": 0.17,
-      "Entry": 1.4230800000000001,
-      "Current": 1.42203,
-      "SL": 1.42288,
-      "TP": 1.4195,
-      "PnL_USD": 12.55
+      "PnL_USD": -6.36
     },
     {
       "Ticket": 625532818,
@@ -244,10 +239,10 @@
       "Side": "SELL",
       "Lots": 0.12,
       "Entry": 1.08582,
-      "Current": 1.0857,
+      "Current": 1.08542,
       "SL": 1.08737,
       "TP": 1.08271,
-      "PnL_USD": 1.44
+      "PnL_USD": 4.8
     },
     {
       "Ticket": 625625068,
@@ -255,10 +250,21 @@
       "Side": "BUY",
       "Lots": 0.09,
       "Entry": 209.72000000000003,
-      "Current": 209.682,
+      "Current": 209.489,
       "SL": 209.35,
       "TP": 210.46,
-      "PnL_USD": -2.12
+      "PnL_USD": -12.92
+    },
+    {
+      "Ticket": 625876467,
+      "Symbol": "EURJPYm",
+      "Side": "BUY",
+      "Lots": 0.12,
+      "Entry": 174.593,
+      "Current": 174.577,
+      "SL": 174.309,
+      "TP": 175.162,
+      "PnL_USD": -1.19
     }
   ]
 }
