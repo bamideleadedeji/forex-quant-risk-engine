@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 13:12:04 UTC",
+  "updated_utc": "2026-12-02 13:28:25 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9993.96,
-  "equity": 9999.11,
+  "balance": 9972.81,
+  "equity": 9998.95,
   "peak_equity": 10000.0,
-  "free_margin": 9596.89,
-  "floating_pnl": 5.15,
+  "free_margin": 9661.91,
+  "floating_pnl": 26.14,
   "stats": {
-    "trades": 27,
-    "win_rate_pct": 37.0,
-    "profit_factor": 0.99,
-    "net_pnl": -6.04,
-    "sharpe": -0.02,
+    "trades": 28,
+    "win_rate_pct": 35.7,
+    "profit_factor": 0.96,
+    "net_pnl": -27.19,
+    "sharpe": -0.08,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -177,6 +177,12 @@
       "Symbol": "USDCADm",
       "PnL_USD": -19.69,
       "Equity_USD": 9993.96
+    },
+    {
+      "Trade_No": 28,
+      "Symbol": "EURJPYm",
+      "PnL_USD": -21.15,
+      "Equity_USD": 9972.81
     }
   ],
   "positions": [
@@ -186,10 +192,10 @@
       "Side": "SELL",
       "Lots": 0.19,
       "Entry": 1.0866200000000001,
-      "Current": 1.08605,
-      "SL": 1.0879,
+      "Current": 1.08588,
+      "SL": 1.08642,
       "TP": 1.08406,
-      "PnL_USD": 10.83
+      "PnL_USD": 14.06
     },
     {
       "Ticket": 624758372,
@@ -197,10 +203,10 @@
       "Side": "SELL",
       "Lots": 0.19,
       "Entry": 1.3032700000000002,
-      "Current": 1.30231,
+      "Current": 1.30219,
       "SL": 1.30307,
       "TP": 1.30065,
-      "PnL_USD": 18.24
+      "PnL_USD": 20.52
     },
     {
       "Ticket": 624801216,
@@ -208,21 +214,21 @@
       "Side": "SELL",
       "Lots": 0.22,
       "Entry": 1.4246500000000002,
-      "Current": 1.42549,
+      "Current": 1.42511,
       "SL": 1.4261,
       "TP": 1.42175,
-      "PnL_USD": -12.97
+      "PnL_USD": -7.1
     },
     {
-      "Ticket": 624893073,
+      "Ticket": 625075163,
       "Symbol": "EURJPYm",
       "Side": "BUY",
-      "Lots": 0.12,
-      "Entry": 175.311,
-      "Current": 175.156,
-      "SL": 175.027,
-      "TP": 175.88,
-      "PnL_USD": -11.53
+      "Lots": 0.11,
+      "Entry": 175.063,
+      "Current": 175.039,
+      "SL": 174.736,
+      "TP": 175.708,
+      "PnL_USD": -1.64
     }
   ]
 }
