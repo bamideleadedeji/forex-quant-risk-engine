@@ -28,6 +28,7 @@ snapshot_path = os.path.join(ROOT_DIR, "live_account_snapshot.json")
 live_mt5 = None
 mode_banner = None
 sym_perf_df = pd.DataFrame()
+eq_curve_df = pd.DataFrame()
 
 # 1. Try Direct Local MT5 Terminal First
 try:
@@ -35,9 +36,10 @@ try:
     if mt5.initialize():
         acc = mt5.account_info()
         pos = list(mt5.positions_get() or [])
-        deals = mt5.history_deals_get(0, 2147483647) or []
+        deals = sorted(mt5.history_deals_get(0, 2147483647) or [], key=lambda x: getattr(x, "time", 0))
         closed_rows = [
             {
+                "time": int(getattr(d, "time", 0)),
                 "profit": float(d.profit) + float(getattr(d, "swap", 0.0)) + float(getattr(d, "commission", 0.0)),
                 "symbol": d.symbol,
                 "volume": float(d.volume),
@@ -48,6 +50,13 @@ try:
         closed_df = pd.DataFrame(closed_rows)
         stats = summarize_closed_deals(closed_df, initial_balance=10000.0)
         sym_perf_df = summarize_by_symbol(closed_df)
+        if not closed_df.empty:
+            eq_curve_df = pd.DataFrame({
+                "Trade_No": range(1, len(closed_df) + 1),
+                "Symbol": closed_df["symbol"],
+                "PnL_USD": closed_df["profit"].round(2),
+                "Equity_USD": (10000.0 + closed_df["profit"].cumsum()).round(2),
+            })
         live_mt5 = {
             "updated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
             "login": acc.login,
@@ -69,6 +78,8 @@ if live_mt5 is None and os.path.exists(snapshot_path):
     with open(snapshot_path, "r", encoding="utf-8") as f:
         live_mt5 = json.load(f)
     mode_banner = f"☁️ GITHUB-SYNCED MT5 TELEMETRY — Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')}"
+    if live_mt5.get("equity_curve"):
+        eq_curve_df = pd.DataFrame(live_mt5["equity_curve"])
 
 
 def _usd_dir(sym: str, side: str) -> int:
@@ -108,6 +119,17 @@ if sym_perf_df.empty and not legacy_df.empty and "Symbol" in legacy_df.columns a
     closed_leg = legacy_df.dropna(subset=["PnL_USD"]).rename(columns={"Symbol": "symbol", "PnL_USD": "profit"})
     sym_perf_df = summarize_by_symbol(closed_leg)
 
+if eq_curve_df.empty and not legacy_df.empty and "PnL_USD" in legacy_df.columns:
+    closed_leg = legacy_df.dropna(subset=["PnL_USD"]).reset_index(drop=True)
+    if not closed_leg.empty:
+        pnl_s = pd.to_numeric(closed_leg["PnL_USD"], errors="coerce").fillna(0.0)
+        eq_curve_df = pd.DataFrame({
+            "Trade_No": range(1, len(closed_leg) + 1),
+            "Symbol": closed_leg.get("Symbol", "N/A"),
+            "PnL_USD": pnl_s.round(2),
+            "Equity_USD": (10000.0 + pnl_s.cumsum()).round(2),
+        })
+
 tab1, tab2, tab3, tab4 = st.tabs([
     "📌 Open Positions & Exposure",
     "🛡️ Risk Gatekeeper Audit Trail",
@@ -137,10 +159,39 @@ with tab2:
         st.info("Risk gatekeeper events will appear here automatically on the next trade signal.")
 
 with tab3:
-    st.subheader("Per-Symbol Attribution (Win Rate, Profit Factor & Net PnL)")
+    st.subheader("Per-Symbol Attribution & Cumulative Equity Curve")
     if not sym_perf_df.empty:
         st.dataframe(sym_perf_df, width="stretch")
-        st.plotly_chart(px.bar(sym_perf_df, x="Symbol", y="Net_PnL_$", color="Profit_Factor", title="Realized Net PnL by Currency Pair ($ USD)"), width="stretch")
+
+    col_eq, col_sym = st.columns(2)
+    with col_eq:
+        if not eq_curve_df.empty:
+            start_row = pd.DataFrame([{"Trade_No": 0, "Symbol": "INITIAL", "PnL_USD": 0.0, "Equity_USD": 10000.0}])
+            plot_eq = pd.concat([start_row, eq_curve_df], ignore_index=True)
+            fig_eq = px.line(
+                plot_eq,
+                x="Trade_No",
+                y="Equity_USD",
+                markers=True,
+                hover_data=["Symbol", "PnL_USD"],
+                title="Cumulative Closed-Trade Equity Curve ($ USD)",
+            )
+            fig_eq.add_hline(y=10000.0, line_dash="dash", line_color="gray", annotation_text="Initial $10,000")
+            st.plotly_chart(fig_eq, width="stretch")
+        else:
+            st.info("Cumulative equity curve will populate after closed trades sync.")
+
+    with col_sym:
+        if not sym_perf_df.empty:
+            fig_sym = px.bar(
+                sym_perf_df,
+                x="Symbol",
+                y="Net_PnL_$",
+                color="Profit_Factor",
+                title="Realized Net PnL by Currency Pair ($ USD)",
+            )
+            st.plotly_chart(fig_sym, width="stretch")
+
     if os.path.exists(audit_txt):
         with st.expander("Executive Quantitative Performance Audit Report (Synced)", expanded=True):
             with open(audit_txt, "r", encoding="utf-8", errors="ignore") as af:

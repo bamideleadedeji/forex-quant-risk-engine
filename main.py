@@ -35,7 +35,7 @@ def _load_peak_watermark(base_dir: str, default_peak: float = 10000.0) -> float:
 def _sync_snapshot_and_notify(acc, positions, cycle_events, peak_equity: float):
     try:
         deals = mt5.history_deals_get(0, 2147483647) or []
-        closed_rows = [{"profit": d.profit, "symbol": d.symbol, "volume": d.volume} for d in deals if getattr(d, "entry", 0) == 1]
+        closed_rows = [{"time": int(getattr(d, "time", 0)), "profit": float(d.profit) + float(getattr(d, "swap", 0.0)) + float(getattr(d, "commission", 0.0)), "symbol": d.symbol, "volume": float(d.volume)} for d in sorted(deals, key=lambda x: getattr(x, "time", 0)) if getattr(d, "entry", 0) == 1]
         stats = summarize_closed_deals(pd.DataFrame(closed_rows), initial_balance=10000.0)
         snap = {
             "updated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
@@ -43,7 +43,7 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events, peak_equity: float):
             "balance": float(acc.balance), "equity": float(acc.equity),
             "peak_equity": round(float(peak_equity), 2),
             "free_margin": float(acc.margin_free), "floating_pnl": float(acc.profit),
-            "stats": stats,
+            "stats": stats, "equity_curve": [{"Trade_No": i + 1, "Symbol": r["symbol"], "PnL_USD": round(r["profit"], 2), "Equity_USD": round(10000.0 + sum(x["profit"] for x in closed_rows[:i + 1]), 2)} for i, r in enumerate(closed_rows)],
             "positions": [{"Ticket": p.ticket, "Symbol": p.symbol, "Side": "BUY" if p.type == 0 else "SELL", "Lots": p.volume, "Entry": p.price_open, "Current": p.price_current, "SL": p.sl, "TP": p.tp, "PnL_USD": round(p.profit, 2)} for p in positions],
         }
         with open("live_account_snapshot.json", "w", encoding="utf-8") as sf:
@@ -175,4 +175,5 @@ def run_fqre_cycle():
 
 if __name__ == "__main__":
     run_fqre_cycle()
+
 
