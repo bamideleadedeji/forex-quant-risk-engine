@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 14:31:14 UTC",
+  "updated_utc": "2026-12-02 14:46:47 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9950.44,
-  "equity": 9979.19,
+  "balance": 9952.6,
+  "equity": 9933.86,
   "peak_equity": 10014.72,
-  "free_margin": 9633.85,
-  "floating_pnl": 28.75,
+  "free_margin": 9875.29,
+  "floating_pnl": -18.74,
   "stats": {
-    "trades": 29,
-    "win_rate_pct": 34.5,
-    "profit_factor": 0.92,
-    "net_pnl": -49.56,
-    "sharpe": -0.14,
+    "trades": 32,
+    "win_rate_pct": 37.5,
+    "profit_factor": 0.93,
+    "net_pnl": -47.4,
+    "sharpe": -0.13,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -189,52 +189,70 @@
       "Symbol": "USDCADm",
       "PnL_USD": -22.37,
       "Equity_USD": 9950.44
+    },
+    {
+      "Trade_No": 30,
+      "Symbol": "EURJPYm",
+      "PnL_USD": -22.35,
+      "Equity_USD": 9928.09
+    },
+    {
+      "Trade_No": 31,
+      "Symbol": "EURUSDm",
+      "PnL_USD": 12.16,
+      "Equity_USD": 9940.25
+    },
+    {
+      "Trade_No": 32,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": 12.35,
+      "Equity_USD": 9952.6
     }
   ],
   "positions": [
-    {
-      "Ticket": 624670398,
-      "Symbol": "EURUSDm",
-      "Side": "SELL",
-      "Lots": 0.19,
-      "Entry": 1.0866200000000001,
-      "Current": 1.08542,
-      "SL": 1.08598,
-      "TP": 1.08406,
-      "PnL_USD": 22.8
-    },
-    {
-      "Ticket": 624758372,
-      "Symbol": "GBPUSDm",
-      "Side": "SELL",
-      "Lots": 0.19,
-      "Entry": 1.3032700000000002,
-      "Current": 1.3019,
-      "SL": 1.3026200000000001,
-      "TP": 1.30065,
-      "PnL_USD": 26.03
-    },
-    {
-      "Ticket": 625075163,
-      "Symbol": "EURJPYm",
-      "Side": "BUY",
-      "Lots": 0.11,
-      "Entry": 175.063,
-      "Current": 174.888,
-      "SL": 174.736,
-      "TP": 175.708,
-      "PnL_USD": -11.95
-    },
     {
       "Ticket": 625377934,
       "Symbol": "GBPJPYm",
       "Side": "BUY",
       "Lots": 0.09,
       "Entry": 209.883,
-      "Current": 209.77,
+      "Current": 209.566,
       "SL": 209.519,
       "TP": 210.61,
-      "PnL_USD": -6.31
+      "PnL_USD": -17.73
+    },
+    {
+      "Ticket": 625532102,
+      "Symbol": "USDCHFm",
+      "Side": "BUY",
+      "Lots": 0.12,
+      "Entry": 0.84943,
+      "Current": 0.84932,
+      "SL": 0.84779,
+      "TP": 0.8527,
+      "PnL_USD": -1.55
+    },
+    {
+      "Ticket": 625532495,
+      "Symbol": "USDCADm",
+      "Side": "SELL",
+      "Lots": 0.17,
+      "Entry": 1.4230800000000001,
+      "Current": 1.42324,
+      "SL": 1.42487,
+      "TP": 1.4195,
+      "PnL_USD": -1.91
+    },
+    {
+      "Ticket": 625532818,
+      "Symbol": "EURUSDm",
+      "Side": "SELL",
+      "Lots": 0.12,
+      "Entry": 1.08582,
+      "Current": 1.0859,
+      "SL": 1.08737,
+      "TP": 1.08271,
+      "PnL_USD": -0.96
     }
   ]
 }
