@@ -15,3 +15,5 @@ ENV/
 Thumbs.db
 
 news_cache.json
+
+.env

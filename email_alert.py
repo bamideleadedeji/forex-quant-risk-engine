@@ -28,11 +28,16 @@ def _resolve_smtp_host(host: str = "smtp.gmail.com") -> str:
 
 def send_email_alert(subject: str, body: str) -> None:
     """Sends instant trade and risk alerts via Gmail SMTP SSL with Google DoH fallback."""
-    sender = os.environ.get("GMAIL_USER", "bamideleadedeji2000@gmail.com").strip()
+    sender = (
+        os.environ.get("GMAIL_SENDER")
+        or os.environ.get("GMAIL_USER")
+        or "bamideleadedeji2000@gmail.com"
+    ).strip()
     app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
-    recipient = os.environ.get("ALERT_EMAIL_TO", sender).strip()
+    recipient = (os.environ.get("ALERT_EMAIL_TO") or sender).strip()
 
     if not sender or not app_password:
+        print("  [INFO] Gmail credentials missing; skipping email alert.")
         return
 
     msg = EmailMessage()
