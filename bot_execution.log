@@ -400,3 +400,13 @@
 2026-12-02 12:54:51,189 [INFO] EURJPYm   | Bid: 175.438   | Spread:  1.6p | HOLD (No setup (ADX=19.0, RSI=73.7, H4=NEUTRAL))
 2026-12-02 12:54:51,304 [INFO] GBPJPYm   | Bid: 210.397   | Spread:  2.0p | HOLD (No setup (ADX=17.2, RSI=76.0, H4=BULL))
 2026-12-02 12:54:51,304 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-02 13:10:11,156 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,993.96 | Equity: $9,998.14 | Peak: $10,000.00 (DD: 0.02%) | Open: 2/4
+2026-12-02 13:10:11,293 [INFO] EURUSDm   | Bid: 1.08656   | Spread:  0.8p | HOLD (No setup (ADX=26.8, RSI=49.3, H4=BEAR))
+2026-12-02 13:10:11,398 [INFO] GBPUSDm   | Bid: 1.30293   | Spread:  1.0p | HOLD (No setup (ADX=20.2, RSI=53.5, H4=BEAR))
+2026-12-02 13:10:11,512 [INFO] USDJPYm   | Bid: 161.407   | Spread:  1.0p | HOLD (No setup (ADX=31.3, RSI=79.9, H4=BULL))
+2026-12-02 13:10:11,614 [INFO] AUDUSDm   | Bid: 0.66341   | Spread:  0.9p | HOLD (No setup (ADX=14.2, RSI=55.4, H4=BEAR))
+2026-12-02 13:10:13,937 [INFO] USDCADm   | FILLED SELL 0.22 lots @ 1.42465 | SL: 1.4261 | TP: 1.42175 | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = PASS (2/4) -> Correlation Guard = PASS (Same-Dir USD 0/2) -> Margin Guard = PASS -> AdaptiveRisk=0.225% (DD=0.02% x1.00, Corr x0.90)
+2026-12-02 13:10:16,120 [INFO] USDCHFm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.3p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = PASS (3/4) -> Correlation Guard = BLOCKED (Same-Dir USD 2/2) -> AdaptiveRisk=0.200% (DD=0.02% x1.00, Corr x0.80)
+2026-12-02 13:10:16,235 [INFO] EURJPYm   | Bid: 175.383   | Spread:  1.6p | HOLD (No setup (ADX=20.7, RSI=78.2, H4=BULL))
+2026-12-02 13:10:16,351 [INFO] GBPJPYm   | Bid: 210.314   | Spread:  2.0p | HOLD (No setup (ADX=19.5, RSI=79.4, H4=BULL))
+2026-12-02 13:10:16,352 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
