@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime, timezone
 import pandas as pd
 import MetaTrader5 as mt5
@@ -6,15 +7,32 @@ from config.credentials import load_platform_config
 from market_data.live_data import connect_mt5_with_retry, fetch_ohlcv_bars
 from market_data.news_filter import check_high_impact_news
 from strategy.ensemble import generate_ensemble_signal
-from risk.position_size import compute_dynamic_lot_size
-from risk.gatekeeper import evaluate_risk_gate
+from risk.position_size import compute_dynamic_lot_size, compute_adaptive_risk_pct
+from risk.gatekeeper import evaluate_risk_gate, _usd_direction
 from execution.order_manager import dispatch_protected_order, manage_open_positions, close_positions_before_weekend, compute_intraday_sl_tp
 from monitoring.audit import get_platform_logger, record_trade_audit
 from email_alert import send_email_alert
 from analytics.performance import summarize_closed_deals
 
 
-def _sync_snapshot_and_notify(acc, positions, cycle_events):
+def _load_peak_watermark(base_dir: str, default_peak: float = 10000.0) -> float:
+    snap_path = os.path.join(base_dir, "live_account_snapshot.json")
+    if os.path.exists(snap_path):
+        try:
+            with open(snap_path, "r", encoding="utf-8") as sf:
+                data = json.load(sf)
+            return max(
+                float(default_peak),
+                float(data.get("peak_equity", default_peak)),
+                float(data.get("balance", default_peak)),
+                float(data.get("equity", default_peak)),
+            )
+        except Exception:
+            pass
+    return float(default_peak)
+
+
+def _sync_snapshot_and_notify(acc, positions, cycle_events, peak_equity: float):
     try:
         deals = mt5.history_deals_get(0, 2147483647) or []
         closed_rows = [{"profit": d.profit, "symbol": d.symbol, "volume": d.volume} for d in deals if getattr(d, "entry", 0) == 1]
@@ -23,6 +41,7 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events):
             "updated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
             "login": acc.login, "server": acc.server,
             "balance": float(acc.balance), "equity": float(acc.equity),
+            "peak_equity": round(float(peak_equity), 2),
             "free_margin": float(acc.margin_free), "floating_pnl": float(acc.profit),
             "stats": stats,
             "positions": [{"Ticket": p.ticket, "Symbol": p.symbol, "Side": "BUY" if p.type == 0 else "SELL", "Lots": p.volume, "Entry": p.price_open, "Current": p.price_current, "SL": p.sl, "TP": p.tp, "PnL_USD": round(p.profit, 2)} for p in positions],
@@ -33,7 +52,7 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events):
         pass
     for ev in cycle_events:
         if any(k in ev for k in ("FILLED", "BREACH", "BREAK-EVEN", "TRAILED", "WEEKEND")):
-            body = f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}"
+            body = f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f} | Peak: ${peak_equity:,.2f}\n\n{ev}"
             send_email_alert(f"[FQRE v3.4 Alert] {ev[:60]}", body)
 
 
@@ -53,9 +72,16 @@ def run_fqre_cycle():
         mt5.shutdown()
         return
 
+    prev_peak = _load_peak_watermark(cfg["base_dir"], default_peak=10000.0)
+    peak_equity = max(prev_peak, float(acc.balance), float(acc.equity), 10000.0)
+    cur_dd_pct = max(0.0, (peak_equity - float(acc.equity)) / peak_equity)
+
     max_pos = int(risk_cfg.get("max_open_positions", 4))
     positions = list(mt5.positions_get() or [])
-    logger.info(f"[FQRE v3.4] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | Open: {len(positions)}/{max_pos}")
+    logger.info(
+        f"[FQRE v3.4] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | "
+        f"Peak: ${peak_equity:,.2f} (DD: {cur_dd_pct*100:.2f}%) | Open: {len(positions)}/{max_pos}"
+    )
 
     # Step 1: Friday >= 18:30 UTC Weekend Flat Protection
     if now_utc.weekday() == 4 and (now_utc.hour > 18 or (now_utc.hour == 18 and now_utc.minute >= 30)) and positions:
@@ -66,7 +92,8 @@ def run_fqre_cycle():
     events.extend(manage_open_positions(positions, logger))
     positions = list(mt5.positions_get() or [])
 
-    effective_risk_pct = min(float(risk_cfg.get("risk_per_trade_pct", 0.0025)), 0.0030)
+    base_risk_pct = min(float(risk_cfg.get("risk_per_trade_pct", 0.0025)), 0.0030)
+    max_dd_limit = float(risk_cfg.get("max_drawdown_pct", 0.08))
 
     for sym in cfg["symbols"]:
         mt5.symbol_select(sym, True)
@@ -93,7 +120,22 @@ def run_fqre_cycle():
             open_positions=positions, risk_cfg=risk_cfg, news_ok=news_ok, news_reason=news_reason,
         )
 
-        trail_str = " -> ".join(audit_trail)
+        new_dir = _usd_direction(sym, sig["signal"])
+        same_dir_usd = sum(
+            1 for p in positions
+            if new_dir != 0 and _usd_direction(getattr(p, "symbol", ""), "BUY" if getattr(p, "type", 0) == 0 else "SELL") == new_dir
+        )
+        effective_risk_pct, _, _, adaptive_note = compute_adaptive_risk_pct(
+            base_risk_pct=base_risk_pct,
+            equity=float(acc.equity),
+            balance=float(acc.balance),
+            peak_watermark=peak_equity,
+            open_positions=positions,
+            same_dir_usd_count=same_dir_usd,
+            max_dd_pct=max_dd_limit,
+        )
+
+        trail_str = " -> ".join(audit_trail + [adaptive_note])
         if not allowed:
             logger.info(f"{sym:<9} | REJECTED BY RISK LAYER | {trail_str}")
             record_trade_audit(cfg["base_dir"], {
@@ -123,11 +165,11 @@ def run_fqre_cycle():
             "Status": exec_res["status"], "Ticket": exec_res["ticket"], "Audit_Trail": trail_str
         })
         if exec_res["status"] == "FILLED":
-            events.append(f"{sym} FILLED {sig['signal']} {lots} lots @ {exec_res['price']} | SL: {exec_res['sl']} | TP: {exec_res['tp']}")
+            events.append(f"{sym} FILLED {sig['signal']} {lots} lots @ {exec_res['price']} | SL: {exec_res['sl']} | TP: {exec_res['tp']} | {adaptive_note}")
             positions = list(mt5.positions_get() or [])
 
     logger.info("[COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.")
-    _sync_snapshot_and_notify(acc, list(mt5.positions_get() or []), events)
+    _sync_snapshot_and_notify(acc, list(mt5.positions_get() or []), events, peak_equity)
     mt5.shutdown()
 
 
