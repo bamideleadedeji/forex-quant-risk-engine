@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 14:46:47 UTC",
+  "updated_utc": "2026-12-02 15:02:34 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9952.6,
-  "equity": 9933.86,
+  "balance": 9932.24,
+  "equity": 9943.18,
   "peak_equity": 10014.72,
-  "free_margin": 9875.29,
-  "floating_pnl": -18.74,
+  "free_margin": 9733.03,
+  "floating_pnl": 10.94,
   "stats": {
-    "trades": 32,
-    "win_rate_pct": 37.5,
-    "profit_factor": 0.93,
-    "net_pnl": -47.4,
-    "sharpe": -0.13,
+    "trades": 33,
+    "win_rate_pct": 36.4,
+    "profit_factor": 0.9,
+    "net_pnl": -67.76,
+    "sharpe": -0.19,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -207,30 +207,25 @@
       "Symbol": "GBPUSDm",
       "PnL_USD": 12.35,
       "Equity_USD": 9952.6
+    },
+    {
+      "Trade_No": 33,
+      "Symbol": "GBPJPYm",
+      "PnL_USD": -20.36,
+      "Equity_USD": 9932.24
     }
   ],
   "positions": [
-    {
-      "Ticket": 625377934,
-      "Symbol": "GBPJPYm",
-      "Side": "BUY",
-      "Lots": 0.09,
-      "Entry": 209.883,
-      "Current": 209.566,
-      "SL": 209.519,
-      "TP": 210.61,
-      "PnL_USD": -17.73
-    },
     {
       "Ticket": 625532102,
       "Symbol": "USDCHFm",
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 0.84943,
-      "Current": 0.84932,
+      "Current": 0.84918,
       "SL": 0.84779,
       "TP": 0.8527,
-      "PnL_USD": -1.55
+      "PnL_USD": -3.53
     },
     {
       "Ticket": 625532495,
@@ -238,10 +233,10 @@
       "Side": "SELL",
       "Lots": 0.17,
       "Entry": 1.4230800000000001,
-      "Current": 1.42324,
-      "SL": 1.42487,
+      "Current": 1.42203,
+      "SL": 1.42288,
       "TP": 1.4195,
-      "PnL_USD": -1.91
+      "PnL_USD": 12.55
     },
     {
       "Ticket": 625532818,
@@ -249,10 +244,21 @@
       "Side": "SELL",
       "Lots": 0.12,
       "Entry": 1.08582,
-      "Current": 1.0859,
+      "Current": 1.0857,
       "SL": 1.08737,
       "TP": 1.08271,
-      "PnL_USD": -0.96
+      "PnL_USD": 1.44
+    },
+    {
+      "Ticket": 625625068,
+      "Symbol": "GBPJPYm",
+      "Side": "BUY",
+      "Lots": 0.09,
+      "Entry": 209.72000000000003,
+      "Current": 209.682,
+      "SL": 209.35,
+      "TP": 210.46,
+      "PnL_USD": -2.12
     }
   ]
 }
