@@ -1,18 +1,18 @@
 {
-  "updated_utc": "2026-12-02 18:23:05 UTC",
+  "updated_utc": "2026-12-02 18:38:30 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9913.93,
-  "equity": 9912.0,
+  "balance": 9892.73,
+  "equity": 9904.32,
   "peak_equity": 10014.72,
-  "free_margin": 9641.73,
-  "floating_pnl": -1.9300000000000002,
+  "free_margin": 9699.17,
+  "floating_pnl": 11.59,
   "stats": {
-    "trades": 35,
-    "win_rate_pct": 37.1,
-    "profit_factor": 0.88,
-    "net_pnl": -86.07,
-    "sharpe": -0.24,
+    "trades": 36,
+    "win_rate_pct": 36.1,
+    "profit_factor": 0.86,
+    "net_pnl": -107.27,
+    "sharpe": -0.3,
     "max_dd_pct": 2.27
   },
   "equity_curve": [
@@ -225,6 +225,12 @@
       "Symbol": "GBPJPYm",
       "PnL_USD": -20.7,
       "Equity_USD": 9913.93
+    },
+    {
+      "Trade_No": 36,
+      "Symbol": "EURJPYm",
+      "PnL_USD": -21.2,
+      "Equity_USD": 9892.73
     }
   ],
   "positions": [
@@ -234,10 +240,10 @@
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 0.84943,
-      "Current": 0.84914,
+      "Current": 0.84893,
       "SL": 0.84779,
       "TP": 0.8527,
-      "PnL_USD": -4.1
+      "PnL_USD": -7.07
     },
     {
       "Ticket": 625532818,
@@ -245,21 +251,10 @@
       "Side": "SELL",
       "Lots": 0.12,
       "Entry": 1.08582,
-      "Current": 1.08411,
+      "Current": 1.08434,
       "SL": 1.08504,
       "TP": 1.08271,
-      "PnL_USD": 20.52
-    },
-    {
-      "Ticket": 625876467,
-      "Symbol": "EURJPYm",
-      "Side": "BUY",
-      "Lots": 0.12,
-      "Entry": 174.593,
-      "Current": 174.356,
-      "SL": 174.309,
-      "TP": 175.162,
-      "PnL_USD": -17.68
+      "PnL_USD": 17.76
     },
     {
       "Ticket": 625934729,
@@ -267,10 +262,10 @@
       "Side": "SELL",
       "Lots": 0.16,
       "Entry": 1.42313,
-      "Current": 1.42318,
+      "Current": 1.42304,
       "SL": 1.4250099999999999,
       "TP": 1.41936,
-      "PnL_USD": -0.56
+      "PnL_USD": 1.01
     }
   ]
 }
