@@ -1,5 +1,5 @@
 """
-Forex Quant Risk Engine (FQRE v3.4) — Institutional Quant Research & Risk Control House
+Forex Quant Risk Engine (FQRE v3.4) â€” Institutional Quant Research & Risk Control House
 Dual-Mode Telemetry: Live MT5 Desktop Connection (Local Windows) + Synced MT5 Snapshot (Streamlit Cloud)
 """
 
@@ -17,11 +17,11 @@ if ROOT_DIR not in sys.path:
 from analytics.performance import summarize_closed_deals, summarize_by_symbol
 
 if not st.session_state.get("_fqre_page_configured"):
-    st.set_page_config(page_title="Forex Quant Risk Engine (FQRE v3.4)", page_icon="📈", layout="wide")
+    st.set_page_config(page_title="Forex Quant Risk Engine (FQRE v3.4)", page_icon="ðŸ“ˆ", layout="wide")
     st.session_state["_fqre_page_configured"] = True
 
-st.title("📈 Forex Quant Risk Engine (FQRE v3.4) — Quant Research & Risk Control House")
-st.caption("Wilder Dual-Regime Engine • Exness Account #81908061 • Priority 8-Pair Scan • Drawdown-Adaptive Sizing • Correlation & FF News Guards")
+st.title("ðŸ“ˆ Forex Quant Risk Engine (FQRE v3.4) â€” Quant Research & Risk Control House")
+st.caption("Wilder Dual-Regime Engine â€¢ Exness Account #81908061 â€¢ Priority 8-Pair Scan â€¢ Drawdown-Adaptive Sizing â€¢ Correlation & FF News Guards")
 st.divider()
 
 snapshot_path = os.path.join(ROOT_DIR, "live_account_snapshot.json")
@@ -69,7 +69,7 @@ try:
             "positions": [{"Ticket": p.ticket, "Symbol": p.symbol, "Side": "BUY" if p.type == 0 else "SELL", "Lots": p.volume, "Entry": p.price_open, "Current": p.price_current, "SL": p.sl, "TP": p.tp, "PnL_USD": round(p.profit, 2)} for p in pos],
         }
         mt5.shutdown()
-        mode_banner = f"🟢 LIVE MT5 TERMINAL CONNECTED — Account #{live_mt5['login']} ({live_mt5['server']})"
+        mode_banner = f"ðŸŸ¢ LIVE MT5 TERMINAL CONNECTED â€” Account #{live_mt5['login']} ({live_mt5['server']})"
 except Exception:
     live_mt5 = None
 
@@ -77,7 +77,7 @@ except Exception:
 if live_mt5 is None and os.path.exists(snapshot_path):
     with open(snapshot_path, "r", encoding="utf-8") as f:
         live_mt5 = json.load(f)
-    mode_banner = f"☁️ GITHUB-SYNCED MT5 TELEMETRY — Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')}"
+    mode_banner = f"â˜ï¸ GITHUB-SYNCED MT5 TELEMETRY â€” Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')}"
     if live_mt5.get("equity_curve"):
         eq_curve_df = pd.DataFrame(live_mt5["equity_curve"])
 
@@ -131,10 +131,10 @@ if eq_curve_df.empty and not legacy_df.empty and "PnL_USD" in legacy_df.columns:
         })
 
 tab1, tab2, tab3, tab4 = st.tabs([
-    "📌 Open Positions & Exposure",
-    "🛡️ Risk Gatekeeper Audit Trail",
-    "📊 Symbol Attribution & Ledger",
-    "📜 Live Engine Console Log",
+    "ðŸ“Œ Open Positions & Exposure",
+    "ðŸ›¡ï¸ Risk Gatekeeper Audit Trail",
+    "ðŸ“Š Symbol Attribution & Ledger",
+    "ðŸ“œ Live Engine Console Log",
 ])
 
 with tab1:
@@ -178,6 +178,19 @@ with tab3:
             )
             fig_eq.add_hline(y=10000.0, line_dash="dash", line_color="gray", annotation_text="Initial $10,000")
             st.plotly_chart(fig_eq, width="stretch")
+
+            plot_eq["Peak_USD"] = plot_eq["Equity_USD"].cummax()
+            plot_eq["Drawdown_%"] = -(((plot_eq["Peak_USD"] - plot_eq["Equity_USD"]) / plot_eq["Peak_USD"]) * 100.0).round(2)
+            fig_dd = px.area(
+                plot_eq,
+                x="Trade_No",
+                y="Drawdown_%",
+                hover_data=["Symbol", "Equity_USD", "Peak_USD"],
+                title="Underwater Peak-to-Trough Drawdown (%)",
+            )
+            fig_dd.update_traces(line_color="#ef4444", fillcolor="rgba(239, 68, 68, 0.25)")
+            fig_dd.add_hline(y=-8.0, line_dash="dot", line_color="#dc2626", annotation_text="Hard Limit (-8.0%)")
+            st.plotly_chart(fig_dd, width="stretch")
         else:
             st.info("Cumulative equity curve will populate after closed trades sync.")
 
@@ -205,3 +218,4 @@ with tab4:
     if os.path.exists(log_txt):
         with open(log_txt, "r", encoding="utf-8", errors="ignore") as f:
             st.code("".join(f.readlines()[-80:]), language="text")
+
