@@ -1,4 +1,4 @@
-﻿import json
+import json
 from datetime import datetime, timezone
 import pandas as pd
 import MetaTrader5 as mt5
@@ -33,7 +33,7 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events):
         pass
     for ev in cycle_events:
         if any(k in ev for k in ("FILLED", "BREACH", "BREAK-EVEN", "TRAILED", "WEEKEND")):
-            send_email_alert(f"[FQRE v3.3 Alert] {ev[:60]}", f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}")
+            send_email_alert(f"[FQRE v3.4 Alert] {ev[:60]}", f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}")
 
 
 def run_fqre_cycle():
@@ -52,8 +52,9 @@ def run_fqre_cycle():
         mt5.shutdown()
         return
 
+    max_pos = int(risk_cfg.get("max_open_positions", 4))
     positions = list(mt5.positions_get() or [])
-    logger.info(f"[FQRE v3.3] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | Open: {len(positions)}/3")
+    logger.info(f"[FQRE v3.4] Account #{acc.login} | Balance: ${acc.balance:,.2f} | Equity: ${acc.equity:,.2f} | Open: {len(positions)}/{max_pos}")
 
     # Step 1: Friday >= 18:30 UTC Weekend Flat Protection
     if now_utc.weekday() == 4 and (now_utc.hour > 18 or (now_utc.hour == 18 and now_utc.minute >= 30)) and positions:
@@ -64,16 +65,17 @@ def run_fqre_cycle():
     events.extend(manage_open_positions(positions, logger))
     positions = list(mt5.positions_get() or [])
 
-    # Cap per-trade risk at 0.20% (~$20 max loss, matching winning Nov 20 sizing)
-    effective_risk_pct = min(float(risk_cfg.get("risk_per_trade_pct", 0.002)), 0.0020)
+    effective_risk_pct = min(float(risk_cfg.get("risk_per_trade_pct", 0.0025)), 0.0030)
 
     for sym in cfg["symbols"]:
+        mt5.symbol_select(sym, True)
         df_h1 = fetch_ohlcv_bars(sym, timeframe=mt5.TIMEFRAME_H1, count=150)
         df_h4 = fetch_ohlcv_bars(sym, timeframe=mt5.TIMEFRAME_H4, count=100)
-        sig = generate_ensemble_signal(df_h1, min_adx=float(risk_cfg.get("min_adx_trend", 25.0)), df_h4=df_h4)
+        sig = generate_ensemble_signal(df_h1, min_adx=float(risk_cfg.get("min_adx_trend", 20.0)), df_h4=df_h4)
         tick = mt5.symbol_info_tick(sym)
         s_info = mt5.symbol_info(sym)
-        if not tick or not s_info:
+        if not tick or not s_info or tick.bid <= 0:
+            logger.warning(f"{sym:<9} | Market Watch tick unavailable (Bid=0.0). Skipping.")
             continue
 
         pip_size = 0.01 if "JPY" in sym else 0.0001
@@ -123,11 +125,10 @@ def run_fqre_cycle():
             events.append(f"{sym} FILLED {sig['signal']} {lots} lots @ {exec_res['price']} | SL: {exec_res['sl']} | TP: {exec_res['tp']}")
             positions = list(mt5.positions_get() or [])
 
-    logger.info("[COMPLETE] FQRE v3.3 profit-lock cycle finished cleanly.")
+    logger.info("[COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.")
     _sync_snapshot_and_notify(acc, list(mt5.positions_get() or []), events)
     mt5.shutdown()
 
 
 if __name__ == "__main__":
     run_fqre_cycle()
-

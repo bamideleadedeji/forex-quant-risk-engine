@@ -1,4 +1,4 @@
-﻿from datetime import datetime, timezone
+from datetime import datetime, timezone
 
 
 def _usd_direction(symbol: str, side: str) -> int:
@@ -29,30 +29,36 @@ def evaluate_risk_gate(
         trail.append(f"News Filter = {news_reason}")
         return False, trail
     trail.append("News Filter = PASS")
-    max_spread = float(risk_cfg.get("max_spread_pips", 2.5))
+
+    is_cross = "USD" not in symbol.upper()
+    max_spread = float(risk_cfg.get("max_cross_spread_pips", 3.5)) if is_cross else float(risk_cfg.get("max_spread_pips", 2.2))
     if spread_pips > max_spread:
         trail.append(f"Spread Filter = BLOCKED ({spread_pips:.1f}p > {max_spread}p)")
         return False, trail
-    trail.append(f"Spread Filter = PASS ({spread_pips:.1f}p)")
+    trail.append(f"Spread Filter = PASS ({spread_pips:.1f}p <= {max_spread}p)")
+
     peak_ref = max(balance, equity, 1.0)
     dd_pct = (peak_ref - equity) / peak_ref
     if dd_pct >= float(risk_cfg.get("max_drawdown_pct", 0.08)):
         trail.append(f"Drawdown Circuit Breaker = TRIPPED ({dd_pct*100:.2f}%)")
         return False, trail
     trail.append(f"Drawdown Guard = PASS ({dd_pct*100:.2f}%)")
+
     open_syms = {getattr(p, "symbol", "") for p in open_positions}
-    max_pos = max(int(risk_cfg.get("max_open_positions", 3)), 3)
+    max_pos = int(risk_cfg.get("max_open_positions", 4))
     if symbol in open_syms or len(open_positions) >= max_pos:
         trail.append(f"Portfolio Cap = BLOCKED (Open: {len(open_positions)}/{max_pos})")
         return False, trail
     trail.append(f"Portfolio Cap = PASS ({len(open_positions)}/{max_pos})")
+
     new_dir = _usd_direction(symbol, signal)
     same_dir = sum(1 for p in open_positions if new_dir != 0 and _usd_direction(getattr(p, "symbol", ""), "BUY" if getattr(p, "type", 0) == 0 else "SELL") == new_dir)
-    max_same = max(int(risk_cfg.get("max_usd_exposure", 2)), 2)
+    max_same = int(risk_cfg.get("max_usd_exposure", 2))
     if new_dir != 0 and same_dir >= max_same:
         trail.append(f"Correlation Guard = BLOCKED (Same-Dir USD {same_dir}/{max_same})")
         return False, trail
     trail.append(f"Correlation Guard = PASS (Same-Dir USD {same_dir}/{max_same})")
+
     if free_margin < equity * 0.20:
         trail.append("Margin Guard = BLOCKED (Insufficient free margin)")
         return False, trail
