@@ -1,55 +1,50 @@
-﻿import os
+import os
 import pandas as pd
-from datetime import datetime, timezone
+import MetaTrader5 as mt5
+from config.credentials import load_platform_config
+from market_data.live_data import connect_mt5_with_retry
+from analytics.performance import summarize_closed_deals, summarize_by_symbol
 
-LOG_FILE = "trade_log.csv"
-REPORT_FILE = "execution_audit_report.txt"
 
-def analyze_and_export():
-    if not os.path.exists(LOG_FILE):
-        print(f"[ERROR] {LOG_FILE} not found.")
+def generate_audit_report():
+    cfg = load_platform_config()
+    base_dir = cfg["base_dir"]
+    if not connect_mt5_with_retry(cfg, wait_seconds=10):
         return
 
-    df = pd.read_csv(LOG_FILE)
-    if df.empty:
-        print("[INFO] Trade log is empty.")
-        return
+    acc = mt5.account_info()
+    deals = mt5.history_deals_get(0, 2147483647) or []
+    mt5.shutdown()
 
-    total_executions = len(df)
-    symbols = ", ".join(df['symbol'].dropna().unique()) if 'symbol' in df.columns else "N/A"
-    
-    result_counts = df['result'].value_counts().to_dict() if 'result' in df.columns else {}
-    filled_count = result_counts.get('filled', 0)
-    blackout_count = result_counts.get('news_blackout_active', 0)
-    
-    # Calculate execution metrics
-    report_content = f"""=====================================================================
-EXECUTIVE QUANTITATIVE PERFORMANCE AUDIT REPORT
-Generated (UTC): {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')}
-=====================================================================
-1. PORTFOLIO SUMMARY
-   - Total Logged Events      : {total_executions}
-   - Active Symbols Tracked   : {symbols}
-   - Successful Order Fills   : {filled_count}
-   - News Blackout Protections: {blackout_count}
+    rows = []
+    for d in deals:
+        if getattr(d, "entry", 0) == 1 and getattr(d, "symbol", ""):
+            net = float(d.profit) + float(getattr(d, "swap", 0.0)) + float(getattr(d, "commission", 0.0))
+            rows.append({"symbol": d.symbol, "volume": float(d.volume), "profit": net})
 
-2. EXECUTION RESULT BREAKDOWN
-"""
-    for res, count in result_counts.items():
-        report_content += f"   - {res:<24}: {count}\n"
+    df = pd.DataFrame(rows)
+    stats = summarize_closed_deals(df, initial_balance=10000.0)
+    sym_df = summarize_by_symbol(df)
 
-    report_content += "\n3. RECENT EXECUTION TELEMETRY\n"
-    report_content += df.tail(10).to_string(index=False)
-    report_content += "\n=====================================================================\n"
+    lines = [
+        "========================================================================",
+        "FOREX QUANT RISK ENGINE (FQRE v3.4) — EXECUTIVE PERFORMANCE AUDIT REPORT",
+        "========================================================================",
+        f"Generated UTC  : {pd.Timestamp.now('UTC').strftime('%Y-%m-%d %H:%M:%S UTC')}",
+        f"Account        : #{acc.login} ({acc.server})",
+        f"Balance / Eq   : ${acc.balance:,.2f} / ${acc.equity:,.2f}",
+        f"Closed Trades  : {stats['trades']} | Win Rate: {stats['win_rate_pct']:.1f}% | Profit Factor: {stats['profit_factor']:.2f}",
+        f"Net Realized   : ${stats['net_pnl']:,.2f} | Sharpe: {stats['sharpe']:.2f} | Max DD: {stats['max_dd_pct']:.2f}%",
+        "",
+        "--- PER-SYMBOL PERFORMANCE BREAKDOWN ---",
+        sym_df.to_string(index=False) if not sym_df.empty else "No closed trades recorded yet.",
+        "========================================================================",
+    ]
+    report_text = "\n".join(lines) + "\n"
+    with open(os.path.join(base_dir, "execution_audit_report.txt"), "w", encoding="utf-8") as rf:
+        rf.write(report_text)
+    print(report_text)
 
-    # Print to terminal
-    print(report_content)
-
-    # Export to text report file
-    with open(REPORT_FILE, "w", encoding="utf-8") as f:
-        f.write(report_content)
-    
-    print(f"[SUCCESS] Executive audit report successfully exported to '{REPORT_FILE}'")
 
 if __name__ == "__main__":
-    analyze_and_export()
+    generate_audit_report()
