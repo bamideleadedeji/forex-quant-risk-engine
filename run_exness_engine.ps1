@@ -15,10 +15,10 @@ if (-not $mt5Proc) {
 & $PythonExe "$WorkDir\analyze_performance.py"
 
 # Sync live telemetry files to GitHub master for Streamlit Cloud
-git add -f live_account_snapshot.json fqre_rich_audit.csv execution_audit_report.txt trade_log.csv 2>$null
+git add -f live_account_snapshot.json fqre_rich_audit.csv execution_audit_report.txt trade_log.csv bot_execution.log 2>$null
 $staged = git diff --cached --name-only
 if ($staged) {
-    git commit -m "chore(telemetry): live local MT5 snapshot sync" 2>$null | Out-Null
+    git commit -m "chore(telemetry): live local MT5 snapshot & console sync" 2>$null | Out-Null
     git pull --rebase --autostash origin master 2>$null | Out-Null
     git push origin master 2>$null | Out-Null
 }

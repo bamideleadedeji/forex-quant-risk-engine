@@ -1,5 +1,5 @@
-﻿"""
-Forex Quant Risk Engine (FQRE v3.0) — Institutional Quant Research & Risk Control House
+"""
+Forex Quant Risk Engine (FQRE v3.4) — Institutional Quant Research & Risk Control House
 Dual-Mode Telemetry: Live MT5 Desktop Connection (Local Windows) + Synced MT5 Snapshot (Streamlit Cloud)
 """
 
@@ -16,9 +16,12 @@ if ROOT_DIR not in sys.path:
 
 from analytics.performance import summarize_closed_deals
 
-st.set_page_config(page_title="Forex Quant Risk Engine (FQRE v3.0)", page_icon="📈", layout="wide")
-st.title("📈 Forex Quant Risk Engine (FQRE v3.0) — Quant Research & Risk Control House")
-st.caption("Modular Institutional Architecture • Exness Account #81908061 • Dynamic ATR Sizing • Correlation & Drawdown Guards")
+if not st.session_state.get("_fqre_page_configured"):
+    st.set_page_config(page_title="Forex Quant Risk Engine (FQRE v3.4)", page_icon="📈", layout="wide")
+    st.session_state["_fqre_page_configured"] = True
+
+st.title("📈 Forex Quant Risk Engine (FQRE v3.4) — Quant Research & Risk Control House")
+st.caption("Wilder Dual-Regime Engine • Exness Account #81908061 • 8 Pairs (Majors + JPY Crosses) • 0.25% Risk • 4-Slot & USD Correlation Guards")
 st.divider()
 
 snapshot_path = os.path.join(ROOT_DIR, "live_account_snapshot.json")
@@ -35,7 +38,7 @@ try:
         closed_rows = [{"profit": d.profit, "symbol": d.symbol, "volume": d.volume} for d in deals if getattr(d, "entry", 0) == 1]
         stats = summarize_closed_deals(pd.DataFrame(closed_rows), initial_balance=10000.0)
         live_mt5 = {
-            "updated_utc": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+            "updated_utc": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M:%S UTC"),
             "login": acc.login,
             "server": acc.server,
             "balance": float(acc.balance),
@@ -56,23 +59,46 @@ if live_mt5 is None and os.path.exists(snapshot_path):
         live_mt5 = json.load(f)
     mode_banner = f"☁️ GITHUB-SYNCED MT5 TELEMETRY — Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')}"
 
+
+def _usd_dir(sym: str, side: str) -> int:
+    s = sym.upper()
+    is_buy = side.upper() == "BUY"
+    if s.startswith("USD"):
+        return 1 if is_buy else -1
+    if "USD" in s:
+        return -1 if is_buy else 1
+    return 0
+
+
 if live_mt5:
     st.success(mode_banner)
     st_m = live_mt5["stats"]
-    c1, c2, c3, c4, c5 = st.columns(5)
+    positions = live_mt5.get("positions", [])
+    long_usd = sum(1 for p in positions if _usd_dir(p["Symbol"], p["Side"]) == 1)
+    short_usd = sum(1 for p in positions if _usd_dir(p["Symbol"], p["Side"]) == -1)
+
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
     c1.metric("Account Balance", f"${live_mt5['balance']:,.2f}")
     c2.metric("Live Equity", f"${live_mt5['equity']:,.2f}", delta=f"Floating: ${live_mt5['floating_pnl']:+,.2f}")
-    c3.metric("Free Margin", f"${live_mt5['free_margin']:,.2f}")
-    c4.metric("Closed Win Rate", f"{st_m['win_rate_pct']:.1f}%", delta=f"Profit Factor: {st_m['profit_factor']:.2f}")
-    c5.metric("Sharpe / Max DD", f"{st_m['sharpe']:.2f}", delta=f"Max DD: {st_m['max_dd_pct']:.2f}%")
+    c3.metric("Portfolio Slots", f"{len(positions)} / 4", delta=f"USD Exp: {max(long_usd, short_usd)}/2")
+    c4.metric("Free Margin", f"${live_mt5['free_margin']:,.2f}")
+    c5.metric("Closed Win Rate", f"{st_m['win_rate_pct']:.1f}%", delta=f"PF: {st_m['profit_factor']:.2f}")
+    c6.metric("Sharpe / Max DD", f"{st_m['sharpe']:.2f}", delta=f"Max DD: {st_m['max_dd_pct']:.2f}%")
 
 rich_csv = os.path.join(ROOT_DIR, "fqre_rich_audit.csv")
 legacy_csv = os.path.join(ROOT_DIR, "trade_log.csv")
+audit_txt = os.path.join(ROOT_DIR, "execution_audit_report.txt")
 log_txt = os.path.join(ROOT_DIR, "bot_execution.log")
+
 rich_df = pd.read_csv(rich_csv) if os.path.exists(rich_csv) else pd.DataFrame()
 legacy_df = pd.read_csv(legacy_csv) if os.path.exists(legacy_csv) else pd.DataFrame()
 
-tab1, tab2, tab3, tab4 = st.tabs(["📌 Open Positions & Exposure", "🛡️ Risk Gatekeeper Audit Trail", "📊 Historical Trade Ledger", "📜 Live Engine Console Log"])
+tab1, tab2, tab3, tab4 = st.tabs([
+    "📌 Open Positions & Exposure",
+    "🛡️ Risk Gatekeeper Audit Trail",
+    "📊 Historical Trade Ledger",
+    "📜 Live Engine Console Log",
+])
 
 with tab1:
     if live_mt5 and live_mt5.get("positions"):
@@ -83,11 +109,22 @@ with tab1:
         st.info("No open positions currently active on Account #81908061.")
 
 with tab2:
-    st.subheader("FQRE v3.0 Step-by-Step Institutional Risk Gatekeeper Trail")
+    st.subheader("FQRE v3.4 Institutional Risk Gatekeeper Trail")
     if not rich_df.empty:
+        m1, m2, m3 = st.columns(3)
+        filled_cnt = int((rich_df["Status"] == "FILLED").sum()) if "Status" in rich_df.columns else 0
+        blocked_cnt = int((rich_df["Status"] == "RISK_BLOCKED").sum()) if "Status" in rich_df.columns else 0
+        m1.metric("Logged Signal Evaluations", len(rich_df))
+        m2.metric("Orders Filled", filled_cnt)
+        m3.metric("Risk-Blocked Signals", blocked_cnt)
         st.dataframe(rich_df.iloc[::-1], width="stretch")
     else:
         st.info("Risk gatekeeper events will appear here automatically on the next trade signal.")
+
+    if os.path.exists(audit_txt):
+        with st.expander("Executive Quantitative Performance Audit Report"):
+            with open(audit_txt, "r", encoding="utf-8", errors="ignore") as af:
+                st.code(af.read(), language="text")
 
 with tab3:
     st.subheader("Historical Execution & Fill Ledger (trade_log.csv)")
@@ -98,4 +135,4 @@ with tab4:
     st.subheader("Recent Platform Execution Log (bot_execution.log)")
     if os.path.exists(log_txt):
         with open(log_txt, "r", encoding="utf-8", errors="ignore") as f:
-            st.code("".join(f.readlines()[-60:]), language="text")
+            st.code("".join(f.readlines()[-80:]), language="text")
