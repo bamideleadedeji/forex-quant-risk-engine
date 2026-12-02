@@ -412,3 +412,13 @@
 2026-12-02 13:10:16,352 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
 2026-12-02 13:25:38,179 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,993.96 | Equity: $9,992.93 | Peak: $10,000.00 (DD: 0.07%) | Open: 3/4
 2026-12-02 13:41:02,326 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,993.96 | Equity: $9,994.71 | Peak: $10,000.00 (DD: 0.05%) | Open: 3/4
+2026-12-02 13:43:26,989 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,993.96 | Equity: $9,995.66 | Peak: $10,000.00 (DD: 0.04%) | Open: 3/4
+2026-12-02 13:43:27,065 [INFO] GBPUSDm   | Bid: 1.30259   | Spread:  1.0p | HOLD (No setup (ADX=20.3, RSI=50.2, H4=BEAR))
+2026-12-02 13:43:27,131 [INFO] USDCHFm   | Bid: 0.84945   | Spread:  1.3p | HOLD (No setup (ADX=33.0, RSI=73.2, H4=BULL))
+2026-12-02 13:43:27,200 [INFO] USDJPYm   | Bid: 161.382   | Spread:  1.0p | HOLD (No setup (ADX=32.6, RSI=76.6, H4=BULL))
+2026-12-02 13:43:31,631 [INFO] EURJPYm   | FILLED BUY 0.12 lots @ 175.311 | SL: 175.027 | TP: 175.88 | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 3.5p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = PASS (3/4) -> Correlation Guard = PASS (Same-Dir USD 0/2) -> Margin Guard = PASS -> AdaptiveRisk=0.225% (DD=0.04% x1.00, Corr x0.90)
+2026-12-02 13:43:31,697 [INFO] GBPJPYm   | Bid: 210.214   | Spread:  2.0p | HOLD (No setup (ADX=21.6, RSI=74.2, H4=BULL))
+2026-12-02 13:43:31,767 [INFO] AUDUSDm   | Bid: 0.66314   | Spread:  0.9p | HOLD (No setup (ADX=13.5, RSI=51.2, H4=BEAR))
+2026-12-02 13:43:31,836 [INFO] USDCADm   | Bid: 1.42549   | Spread:  1.6p | HOLD (No setup (ADX=19.3, RSI=45.7, H4=BEAR))
+2026-12-02 13:43:33,970 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.200% (DD=0.04% x1.00, Corr x0.80)
+2026-12-02 13:43:33,976 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.

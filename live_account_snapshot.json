@@ -1,20 +1,184 @@
 {
-  "updated_utc": "2026-12-02 12:10:16 UTC",
+  "updated_utc": "2026-12-02 12:43:33 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
   "balance": 9993.96,
-  "equity": 9998.14,
+  "equity": 9995.66,
   "peak_equity": 10000.0,
-  "free_margin": 9771.1,
-  "floating_pnl": 4.18,
+  "free_margin": 9658.62,
+  "floating_pnl": 1.7,
   "stats": {
     "trades": 27,
-    "win_rate_pct": 37.04,
+    "win_rate_pct": 37.0,
     "profit_factor": 0.99,
     "net_pnl": -6.04,
-    "sharpe": -0.05,
+    "sharpe": -0.02,
     "max_dd_pct": 2.27
   },
+  "equity_curve": [
+    {
+      "Trade_No": 1,
+      "Symbol": "AUDUSDm",
+      "PnL_USD": -20.0,
+      "Equity_USD": 9980.0
+    },
+    {
+      "Trade_No": 2,
+      "Symbol": "USDCADm",
+      "PnL_USD": 28.58,
+      "Equity_USD": 10008.58
+    },
+    {
+      "Trade_No": 3,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": -20.0,
+      "Equity_USD": 9988.58
+    },
+    {
+      "Trade_No": 4,
+      "Symbol": "USDJPYm",
+      "PnL_USD": 25.38,
+      "Equity_USD": 10013.96
+    },
+    {
+      "Trade_No": 5,
+      "Symbol": "USDCHFm",
+      "PnL_USD": -24.48,
+      "Equity_USD": 9989.48
+    },
+    {
+      "Trade_No": 6,
+      "Symbol": "EURUSDm",
+      "PnL_USD": -203.1,
+      "Equity_USD": 9786.38
+    },
+    {
+      "Trade_No": 7,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": 225.8,
+      "Equity_USD": 10012.18
+    },
+    {
+      "Trade_No": 8,
+      "Symbol": "USDJPYm",
+      "PnL_USD": 56.0,
+      "Equity_USD": 10068.18
+    },
+    {
+      "Trade_No": 9,
+      "Symbol": "AUDUSDm",
+      "PnL_USD": -13.5,
+      "Equity_USD": 10054.68
+    },
+    {
+      "Trade_No": 10,
+      "Symbol": "EURUSDm",
+      "PnL_USD": -21.8,
+      "Equity_USD": 10032.88
+    },
+    {
+      "Trade_No": 11,
+      "Symbol": "USDJPYm",
+      "PnL_USD": -19.99,
+      "Equity_USD": 10012.89
+    },
+    {
+      "Trade_No": 12,
+      "Symbol": "AUDUSDm",
+      "PnL_USD": 27.0,
+      "Equity_USD": 10039.89
+    },
+    {
+      "Trade_No": 13,
+      "Symbol": "USDJPYm",
+      "PnL_USD": -19.99,
+      "Equity_USD": 10019.9
+    },
+    {
+      "Trade_No": 14,
+      "Symbol": "EURUSDm",
+      "PnL_USD": -22.2,
+      "Equity_USD": 9997.7
+    },
+    {
+      "Trade_No": 15,
+      "Symbol": "USDJPYm",
+      "PnL_USD": 40.16,
+      "Equity_USD": 10037.86
+    },
+    {
+      "Trade_No": 16,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": 65.6,
+      "Equity_USD": 10103.46
+    },
+    {
+      "Trade_No": 17,
+      "Symbol": "USDJPYm",
+      "PnL_USD": -34.93,
+      "Equity_USD": 10068.53
+    },
+    {
+      "Trade_No": 18,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": -32.7,
+      "Equity_USD": 10035.83
+    },
+    {
+      "Trade_No": 19,
+      "Symbol": "USDCHFm",
+      "PnL_USD": 66.74,
+      "Equity_USD": 10102.57
+    },
+    {
+      "Trade_No": 20,
+      "Symbol": "USDCHFm",
+      "PnL_USD": -34.93,
+      "Equity_USD": 10067.64
+    },
+    {
+      "Trade_No": 21,
+      "Symbol": "USDCADm",
+      "PnL_USD": -34.96,
+      "Equity_USD": 10032.68
+    },
+    {
+      "Trade_No": 22,
+      "Symbol": "AUDUSDm",
+      "PnL_USD": -35.07,
+      "Equity_USD": 9997.61
+    },
+    {
+      "Trade_No": 23,
+      "Symbol": "USDJPYm",
+      "PnL_USD": -34.88,
+      "Equity_USD": 9962.73
+    },
+    {
+      "Trade_No": 24,
+      "Symbol": "USDCHFm",
+      "PnL_USD": 36.01,
+      "Equity_USD": 9998.74
+    },
+    {
+      "Trade_No": 25,
+      "Symbol": "AUDUSDm",
+      "PnL_USD": 39.06,
+      "Equity_USD": 10037.8
+    },
+    {
+      "Trade_No": 26,
+      "Symbol": "EURUSDm",
+      "PnL_USD": -24.15,
+      "Equity_USD": 10013.65
+    },
+    {
+      "Trade_No": 27,
+      "Symbol": "USDCADm",
+      "PnL_USD": -19.69,
+      "Equity_USD": 9993.96
+    }
+  ],
   "positions": [
     {
       "Ticket": 624670398,
@@ -22,10 +186,10 @@
       "Side": "SELL",
       "Lots": 0.19,
       "Entry": 1.0866200000000001,
-      "Current": 1.08663,
+      "Current": 1.08628,
       "SL": 1.0879,
       "TP": 1.08406,
-      "PnL_USD": -0.19
+      "PnL_USD": 6.46
     },
     {
       "Ticket": 624758372,
@@ -33,10 +197,10 @@
       "Side": "SELL",
       "Lots": 0.19,
       "Entry": 1.3032700000000002,
-      "Current": 1.30307,
+      "Current": 1.30268,
       "SL": 1.30458,
       "TP": 1.30065,
-      "PnL_USD": 3.8
+      "PnL_USD": 11.21
     },
     {
       "Ticket": 624801216,
@@ -44,10 +208,21 @@
       "Side": "SELL",
       "Lots": 0.22,
       "Entry": 1.4246500000000002,
-      "Current": 1.42483,
+      "Current": 1.42566,
       "SL": 1.4261,
       "TP": 1.42175,
-      "PnL_USD": -2.78
+      "PnL_USD": -15.59
+    },
+    {
+      "Ticket": 624893073,
+      "Symbol": "EURJPYm",
+      "Side": "BUY",
+      "Lots": 0.12,
+      "Entry": 175.311,
+      "Current": 175.296,
+      "SL": 175.027,
+      "TP": 175.88,
+      "PnL_USD": -1.12
     }
   ]
 }
