@@ -11,6 +11,7 @@ from risk.gatekeeper import evaluate_risk_gate
 from execution.order_manager import dispatch_protected_order, manage_open_positions, close_positions_before_weekend, compute_intraday_sl_tp
 from monitoring.audit import get_platform_logger, record_trade_audit
 from email_alert import send_email_alert
+from telegram_alert import send_telegram_alert
 from analytics.performance import summarize_closed_deals
 
 
@@ -33,7 +34,9 @@ def _sync_snapshot_and_notify(acc, positions, cycle_events):
         pass
     for ev in cycle_events:
         if any(k in ev for k in ("FILLED", "BREACH", "BREAK-EVEN", "TRAILED", "WEEKEND")):
-            send_email_alert(f"[FQRE v3.4 Alert] {ev[:60]}", f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}")
+            body = f"Exness Account #{acc.login}\nEquity: ${acc.equity:,.2f} | Balance: ${acc.balance:,.2f}\n\n{ev}"
+            send_email_alert(f"[FQRE v3.4 Alert] {ev[:60]}", body)
+            send_telegram_alert(body)
 
 
 def run_fqre_cycle():
