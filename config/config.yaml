@@ -8,11 +8,13 @@ symbols:
   - GBPUSDm
   - USDCHFm
   - USDJPYm
-  - EURJPYm
-  - GBPJPYm
   - AUDUSDm
   - USDCADm
   - EURUSDm
+
+watchlist_symbols:
+  - EURJPYm
+  - GBPJPYm
 
 risk:
   risk_per_trade_pct: 0.0025
@@ -28,4 +30,4 @@ risk:
   eurusd_min_adx: 24.0
   news_blackout_minutes: 60
   friday_cutoff_hour_utc: 15
-
+ 
