@@ -659,3 +659,13 @@
 2026-12-02 20:24:59,427 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (19:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 3/4) -> AdaptiveRisk=0.150% (DD=1.02% x0.75, Corr x0.80)
 2026-12-02 20:25:01,592 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (19:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 3/4) -> AdaptiveRisk=0.150% (DD=1.02% x0.75, Corr x0.80)
 2026-12-02 20:25:01,596 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-02 20:40:22,392 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,892.73 | Equity: $9,915.30 | Peak: $10,014.72 (DD: 0.99%) | Open: 3/4
+2026-12-02 20:40:22,477 [INFO] GBPUSDm   | Bid: 1.30127   | Spread:  1.0p | HOLD (No setup (ADX=17.8, RSI=42.9, H4=BEAR))
+2026-12-02 20:40:24,704 [INFO] USDCHFm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (19:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.3p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 3/4) -> AdaptiveRisk=0.200% (DD=0.99% x1.00, Corr x0.80)
+2026-12-02 20:40:24,754 [INFO] USDJPYm   | Bid: 160.819   | Spread:  1.0p | HOLD (No setup (ADX=21.4, RSI=51.6, H4=BULL))
+2026-12-02 20:40:24,819 [INFO] EURJPYm   | Bid: 174.278   | Spread:  1.6p | HOLD (No setup (ADX=19.7, RSI=40.0, H4=NEUTRAL))
+2026-12-02 20:40:24,860 [INFO] GBPJPYm   | Bid: 209.277   | Spread:  2.0p | HOLD (No setup (ADX=16.1, RSI=46.4, H4=BULL))
+2026-12-02 20:40:24,899 [INFO] AUDUSDm   | Bid: 0.66417   | Spread:  0.9p | HOLD (No setup (ADX=17.7, RSI=55.3, H4=NEUTRAL))
+2026-12-02 20:40:27,062 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (19:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 3/4) -> AdaptiveRisk=0.200% (DD=0.99% x1.00, Corr x0.80)
+2026-12-02 20:40:29,249 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (19:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (0.00%) -> Portfolio Cap = BLOCKED (Open: 3/4) -> AdaptiveRisk=0.200% (DD=0.99% x1.00, Corr x0.80)
+2026-12-02 20:40:29,255 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
