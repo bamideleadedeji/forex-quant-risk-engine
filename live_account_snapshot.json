@@ -1,19 +1,21 @@
 {
-  "updated_utc": "2026-12-03 09:14:09 UTC",
+  "updated_utc": "2026-12-03 09:29:43 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
   "balance": 9908.94,
-  "equity": 9941.75,
+  "equity": 9924.27,
   "peak_equity": 10014.72,
-  "free_margin": 9829.87,
-  "floating_pnl": 32.81,
+  "free_margin": 9812.39,
+  "floating_pnl": 15.33,
   "stats": {
     "trades": 38,
     "win_rate_pct": 36.8,
     "profit_factor": 0.88,
     "net_pnl": -91.06,
-    "sharpe": -0.25,
-    "max_dd_pct": 2.27
+    "sharpe": -1.59,
+    "max_dd_pct": 2.27,
+    "expectancy_usd": -2.4,
+    "payoff_ratio": 1.51
   },
   "equity_curve": [
     {
@@ -252,10 +254,10 @@
       "Side": "BUY",
       "Lots": 0.12,
       "Entry": 0.84943,
-      "Current": 0.85092,
+      "Current": 0.85028,
       "SL": 0.84779,
       "TP": 0.8527,
-      "PnL_USD": 21.01
+      "PnL_USD": 11.99
     },
     {
       "Ticket": 628236717,
@@ -263,10 +265,10 @@
       "Side": "SELL",
       "Lots": 0.08,
       "Entry": 1.2969400000000002,
-      "Current": 1.29546,
+      "Current": 1.29646,
       "SL": 1.29927,
       "TP": 1.29227,
-      "PnL_USD": 11.84
+      "PnL_USD": 3.84
     }
   ]
 }
