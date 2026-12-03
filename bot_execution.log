@@ -847,3 +847,11 @@
 2026-12-03 21:40:39,549 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
 2026-12-03 21:40:41,831 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
 2026-12-03 21:40:41,847 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-03 21:56:01,802 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,885.72 | Equity: $9,902.70 | Peak: $10,014.72 (DD: 1.12%) | Open: 2/4
+2026-12-03 21:56:06,222 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.12% x0.75, Corr x0.80)
+2026-12-03 21:56:08,474 [INFO] USDCHFm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.12% x0.75, Corr x0.80)
+2026-12-03 21:56:08,516 [INFO] USDJPYm   | Bid: 160.846   | Spread:  1.0p | HOLD (No setup (ADX=18.2, RSI=52.8, H4=BULL))
+2026-12-03 21:56:08,555 [INFO] AUDUSDm   | Bid: 0.66233   | Spread:  0.9p | HOLD (No setup (ADX=17.1, RSI=50.0, H4=BEAR))
+2026-12-03 21:56:10,912 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.12% x0.75, Corr x0.80)
+2026-12-03 21:56:13,288 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session Window Filter = BLOCKED (20:00 UTC) -> AdaptiveRisk=0.150% (DD=1.12% x0.75, Corr x0.80)
+2026-12-03 21:56:13,293 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
