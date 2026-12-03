@@ -1,4 +1,4 @@
-﻿"""
+"""
 Forex Quant Risk Engine (FQRE v3.4) - Institutional Quant Research & Risk Control House
 Dual-Mode Telemetry: Live MT5 Desktop Connection (Local Windows) + Synced MT5 Snapshot (Streamlit Cloud)
 """
@@ -222,7 +222,7 @@ with tab3:
         st.subheader("Historical Execution & Fill Ledger (trade_log.csv)")
 st.dataframe(legacy_df.iloc[::-1], width="stretch")
 with tab4:
-st.subheader("Recent Platform Execution Log (bot_execution.log)")
-if os.path.exists(log_txt):
-with open(log_txt, "r", encoding="utf-8", errors="ignore") as f:
-st.code("".join(f.readlines()[-80:]), language="text")
+    st.subheader("Recent Platform Execution Log (bot_execution.log)")
+    if os.path.exists(log_txt):
+        with open(log_txt, "r", encoding="utf-8", errors="ignore") as f:
+            st.code("".join(f.readlines()[-80:]), language="text")
