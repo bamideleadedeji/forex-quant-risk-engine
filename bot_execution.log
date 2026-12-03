@@ -759,3 +759,11 @@
 2026-12-03 15:00:36,892 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = PASS (2/4) -> Correlation Guard = BLOCKED (Same-Dir USD 2/2) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
 2026-12-03 15:00:38,988 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
 2026-12-03 15:00:38,992 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-03 15:16:02,786 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,885.72 | Equity: $9,904.50 | Peak: $10,014.72 (DD: 1.10%) | Open: 2/4
+2026-12-03 15:16:05,143 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.0p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.10%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.10% x0.75, Corr x0.80)
+2026-12-03 15:16:05,186 [INFO] USDCHFm   | Bid: 0.84995   | Spread:  1.3p | HOLD (No setup (ADX=24.9, RSI=51.2, H4=BULL))
+2026-12-03 15:16:05,224 [INFO] USDJPYm   | Bid: 160.508   | Spread:  1.0p | HOLD (No setup (ADX=24.6, RSI=41.4, H4=BULL))
+2026-12-03 15:16:05,263 [INFO] AUDUSDm   | Bid: 0.66115   | Spread:  0.9p | HOLD (No setup (ADX=19.4, RSI=37.2, H4=BEAR))
+2026-12-03 15:16:07,475 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.10%) -> Portfolio Cap = PASS (2/4) -> Correlation Guard = BLOCKED (Same-Dir USD 2/2) -> AdaptiveRisk=0.150% (DD=1.10% x0.75, Corr x0.80)
+2026-12-03 15:16:09,756 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.10%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.10% x0.75, Corr x0.80)
+2026-12-03 15:16:09,765 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
