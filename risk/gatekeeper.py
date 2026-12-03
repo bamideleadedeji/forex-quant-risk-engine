@@ -15,11 +15,13 @@ def evaluate_risk_gate(
     symbol: str, signal: str, spread_pips: float, equity: float, balance: float,
     free_margin: float, open_positions: list, risk_cfg: dict, news_ok: bool,
     news_reason: str, now_utc: datetime | None = None,
+    peak_equity: float | None = None, daily_start_equity: float | None = None,
 ) -> tuple[bool, list[str]]:
     trail = []
     now_utc = now_utc or datetime.now(timezone.utc)
-    if now_utc.weekday() in (5, 6) or (now_utc.weekday() == 4 and now_utc.hour >= 18):
-        trail.append("Weekend/Friday Rollover Filter = BLOCKED")
+    fri_cutoff = int(risk_cfg.get("friday_cutoff_hour_utc", 15))
+    if now_utc.weekday() in (5, 6) or (now_utc.weekday() == 4 and now_utc.hour >= fri_cutoff):
+        trail.append(f"Weekend/Friday Cutoff Filter = BLOCKED (Fri >={fri_cutoff:02d}:00 UTC)")
         return False, trail
     if not (7 <= now_utc.hour < 20):
         trail.append(f"Session Window Filter = BLOCKED ({now_utc.hour:02d}:00 UTC)")
@@ -37,12 +39,20 @@ def evaluate_risk_gate(
         return False, trail
     trail.append(f"Spread Filter = PASS ({spread_pips:.1f}p <= {max_spread}p)")
 
-    peak_ref = max(balance, equity, 1.0)
-    dd_pct = (peak_ref - equity) / peak_ref
-    if dd_pct >= float(risk_cfg.get("max_drawdown_pct", 0.08)):
-        trail.append(f"Drawdown Circuit Breaker = TRIPPED ({dd_pct*100:.2f}%)")
+    peak_ref = max(float(peak_equity or 0.0), float(balance), float(equity), 1.0)
+    dd_pct = max(0.0, (peak_ref - float(equity)) / peak_ref)
+    max_dd = float(risk_cfg.get("max_drawdown_pct", 0.08))
+    if dd_pct >= max_dd:
+        trail.append(f"Drawdown Circuit Breaker = TRIPPED ({dd_pct*100:.2f}% >= {max_dd*100:.1f}%)")
         return False, trail
-    trail.append(f"Drawdown Guard = PASS ({dd_pct*100:.2f}%)")
+
+    if daily_start_equity and daily_start_equity > 0:
+        daily_dd = max(0.0, (float(daily_start_equity) - float(equity)) / float(daily_start_equity))
+        max_daily = float(risk_cfg.get("max_daily_loss_pct", 0.02))
+        if daily_dd >= max_daily:
+            trail.append(f"Daily Loss Guard = TRIPPED ({daily_dd*100:.2f}% >= {max_daily*100:.1f}%)")
+            return False, trail
+    trail.append(f"Drawdown Guard = PASS (HWM DD {dd_pct*100:.2f}%)")
 
     open_syms = {getattr(p, "symbol", "") for p in open_positions}
     max_pos = int(risk_cfg.get("max_open_positions", 4))
@@ -64,3 +74,4 @@ def evaluate_risk_gate(
         return False, trail
     trail.append("Margin Guard = PASS")
     return True, trail
+ 
