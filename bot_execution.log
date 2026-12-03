@@ -750,3 +750,12 @@
 2026-12-03 14:45:02,522 [INFO] USDCADm   | Bid: 1.42714   | Spread:  1.6p | HOLD (No setup (ADX=25.2, RSI=51.9, H4=NEUTRAL))
 2026-12-03 14:45:12,688 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.22%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.22% x0.75, Corr x0.80)
 2026-12-03 14:45:12,691 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-03 15:00:31,230 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,885.72 | Equity: $9,901.98 | Peak: $10,014.72 (DD: 1.13%) | Open: 2/4
+2026-12-03 15:00:31,456 [INFO] EURUSDm #628597874 TRAILED SL -> 1.08327 (BREAK-EVEN (+2p))
+2026-12-03 15:00:34,051 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.0p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
+2026-12-03 15:00:34,101 [INFO] USDCHFm   | Bid: 0.8496    | Spread:  1.3p | HOLD (No setup (ADX=24.9, RSI=51.2, H4=BULL))
+2026-12-03 15:00:34,146 [INFO] USDJPYm   | Bid: 160.458   | Spread:  1.0p | HOLD (No setup (ADX=24.6, RSI=41.4, H4=BULL))
+2026-12-03 15:00:34,192 [INFO] AUDUSDm   | Bid: 0.66101   | Spread:  0.9p | HOLD (No setup (ADX=19.4, RSI=37.2, H4=BEAR))
+2026-12-03 15:00:36,892 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = PASS (2/4) -> Correlation Guard = BLOCKED (Same-Dir USD 2/2) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
+2026-12-03 15:00:38,988 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (14:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
+2026-12-03 15:00:38,992 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
