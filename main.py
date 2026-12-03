@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from datetime import datetime, timezone
 import pandas as pd
@@ -117,7 +117,7 @@ def run_fqre_cycle():
         allowed, audit_trail = evaluate_risk_gate(
             symbol=sym, signal=sig["signal"], spread_pips=spread_pips,
             equity=float(acc.equity), balance=float(acc.balance), free_margin=float(acc.margin_free),
-            open_positions=positions, risk_cfg=risk_cfg, news_ok=news_ok, news_reason=news_reason,
+            open_positions=positions, risk_cfg=risk_cfg, news_ok=news_ok, news_reason=news_reason, peak_equity=peak_equity,
         )
 
         new_dir = _usd_direction(sym, sig["signal"])
@@ -176,5 +176,6 @@ def run_fqre_cycle():
 
 if __name__ == "__main__":
     run_fqre_cycle()
+
 
 
