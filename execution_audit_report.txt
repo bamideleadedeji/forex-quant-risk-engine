@@ -1,14 +1,16 @@
 ========================================================================
 FOREX QUANT RISK ENGINE (FQRE v3.4) - EXECUTIVE PERFORMANCE AUDIT REPORT
 ========================================================================
-Generated UTC  : 2026-12-04 17:06:38 UTC
+Generated UTC  : 2026-12-04 17:17:22 UTC
 Account        : #81908061 (Exness-MT5Trial10)
 Balance / Eq   : $9,901.31 / $9,901.31
 Closed Trades  : 43 | Win Rate: 37.2% | Profit Factor: 0.88
-Net Realized   : $-98.69 | Sharpe: -1.67 | Max DD: 2.27%
+Net Realized   : $-98.69 | Expectancy: $-2.30/trade | Payoff: 1.49x
+Sharpe (Ann.)  : -1.67 | Max DD: 2.27%
+Trade Duration : Avg Win 33.5h vs Avg Loss 16.2h | Avg MFE: 30.4p | Avg MAE: 24.3p
 
 --- POST-CALIBRATION REGIME (TRADES #37-#43) ---
-Calibrated Run : 7 trades | Win Rate: 42.9% | Profit Factor: 1.09 | Net: $+8.58
+Calibrated Run : 7 trades | Win Rate: 42.9% | Profit Factor: 1.09 | Expectancy: $+1.23/trade | Net: $+8.58
 
 --- PER-SYMBOL PERFORMANCE BREAKDOWN (ALL-TIME) ---
  Symbol  Trades  Wins  Losses  Win_Rate_%  Profit_Factor  Avg_PnL_$  Net_PnL_$
@@ -27,4 +29,17 @@ EURUSDm       8     3       5        37.5           0.26     -27.51    -220.10
 TREND_HIGH_VOL       2     0       2         0.0           0.00     -29.14     -58.29
 RANGE_HIGH_VOL       5     0       5         0.0           0.00     -21.15    -105.76
  TREND_LOW_VOL      10     3       7        30.0           0.39     -11.86    -118.57
+
+--- SYMBOL x MARKET REGIME MATRIX (TICKET-LINKED AUDITED TRADES) ---
+         Symbol_x_Regime  Trades  Wins  Losses  Win_Rate_%  Profit_Factor  Avg_PnL_$  Net_PnL_$
+ GBPUSDm | RANGE_LOW_VOL       2     2       0       100.0          99.99      24.86      49.71
+ EURUSDm | TREND_LOW_VOL       5     3       2        60.0           1.54       5.40      27.00
+USDCHFm | TREND_HIGH_VOL       1     0       1         0.0           0.00     -23.22     -23.22
+ USDJPYm | TREND_LOW_VOL       1     0       1         0.0           0.00     -34.88     -34.88
+ USDCHFm | TREND_LOW_VOL       1     0       1         0.0           0.00     -34.93     -34.93
+AUDUSDm | TREND_HIGH_VOL       1     0       1         0.0           0.00     -35.07     -35.07
+GBPJPYm | RANGE_HIGH_VOL       2     0       2         0.0           0.00     -20.53     -41.06
+ USDCADm | RANGE_LOW_VOL       3     1       2        33.3           0.05     -14.47     -43.42
+EURJPYm | RANGE_HIGH_VOL       3     0       3         0.0           0.00     -21.57     -64.70
+ USDCADm | TREND_LOW_VOL       3     0       3         0.0           0.00     -25.25     -75.76
 ========================================================================
