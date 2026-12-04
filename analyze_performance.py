@@ -1,4 +1,5 @@
 ﻿import os
+from datetime import datetime, timezone
 import pandas as pd
 import MetaTrader5 as mt5
 from config.credentials import load_platform_config
@@ -15,7 +16,7 @@ def generate_audit_report():
         return
 
     acc = mt5.account_info()
-    deals = mt5.history_deals_get(0, 2147483647) or []
+    deals = mt5.history_deals_get(datetime(2024, 1, 1, tzinfo=timezone.utc), datetime.now(timezone.utc)) or mt5.history_deals_get(0, 2147483647) or []
     mt5.shutdown()
 
     rows = []
@@ -33,6 +34,10 @@ def generate_audit_report():
                 "volume": float(d.volume),
                 "profit": net,
             })
+
+    if not rows:
+        print("MT5 returned 0 deals (terminal history cache not loaded); preserving existing audit report.")
+        return
 
     df = pd.DataFrame(rows)
     stats = summarize_closed_deals(df, initial_balance=10000.0)
