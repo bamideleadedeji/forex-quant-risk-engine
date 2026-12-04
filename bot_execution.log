@@ -913,3 +913,4 @@
 2026-12-04 12:36:15,078 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (11:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 0.72%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.200% (DD=0.72% x1.00, Corr x0.80)
 2026-12-04 12:36:17,237 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (11:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 0.72%) -> Portfolio Cap = BLOCKED (Open: 2/4) -> AdaptiveRisk=0.200% (DD=0.72% x1.00, Corr x0.80)
 2026-12-04 12:36:17,241 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-04 13:06:45,476 [WARNING] MT5 terminal not connected after 15s wait. Exiting cycle cleanly.
