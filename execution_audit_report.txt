@@ -1,23 +1,12 @@
 ========================================================================
 FOREX QUANT RISK ENGINE (FQRE v3.4) — EXECUTIVE PERFORMANCE AUDIT REPORT
 ========================================================================
-Generated UTC  : 2026-12-04 11:36:21 UTC
+Generated UTC  : 2026-12-04 12:38:47 UTC
 Account        : #81908061 (Exness-MT5Trial10)
-Balance / Eq   : $9,950.45 / $9,942.91
-Closed Trades  : 41 | Win Rate: 39.0% | Profit Factor: 0.94
-Net Realized   : $-49.55 | Sharpe: -0.80 | Max DD: 2.27%
-
---- POST-CALIBRATION REGIME (TRADES #37–#41) ---
-Calibrated Run : 5 trades | Win Rate: 60.0% | Profit Factor: 2.30 | Net: $+57.72
+Balance / Eq   : $9,950.45 / $9,934.72
+Closed Trades  : 0 | Win Rate: 0.0% | Profit Factor: 0.00
+Net Realized   : $0.00 | Sharpe: 0.00 | Max DD: 0.00%
 
 --- PER-SYMBOL PERFORMANCE BREAKDOWN (ALL-TIME) ---
- Symbol  Trades  Wins  Losses  Win_Rate_%  Profit_Factor  Avg_PnL_$  Net_PnL_$
-GBPUSDm       6     4       2        66.7           6.47      48.07     288.41
-USDCHFm       5     2       3        40.0           1.24       4.02      20.12
-USDJPYm       7     3       4        42.9           1.11       1.68      11.75
-AUDUSDm       5     2       3        40.0           0.96      -0.50      -2.51
-GBPJPYm       2     0       2         0.0           0.00     -20.53     -41.06
-EURJPYm       3     0       3         0.0           0.00     -21.57     -64.70
-USDCADm       6     2       4        33.3           0.32     -11.19     -67.16
-EURUSDm       7     3       4        42.9           0.28     -27.77    -194.40
+No closed trades recorded yet.
 ========================================================================
