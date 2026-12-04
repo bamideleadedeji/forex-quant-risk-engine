@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-04 09:42:59 UTC",
+  "updated_utc": "2026-12-04 11:04:49 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
-  "balance": 9885.72,
-  "equity": 9941.35,
+  "balance": 9950.45,
+  "equity": 9950.45,
   "peak_equity": 10014.72,
-  "free_margin": 9851.55,
-  "floating_pnl": 55.63,
+  "free_margin": 9950.45,
+  "floating_pnl": 0.0,
   "stats": {
-    "trades": 39,
-    "win_rate_pct": 35.9,
-    "profit_factor": 0.86,
-    "net_pnl": -114.28,
-    "sharpe": -2.0,
+    "trades": 41,
+    "win_rate_pct": 39.0,
+    "profit_factor": 0.94,
+    "net_pnl": -49.55,
+    "sharpe": -0.8,
     "max_dd_pct": 2.27,
-    "expectancy_usd": -2.93,
-    "payoff_ratio": 1.53
+    "expectancy_usd": -1.21,
+    "payoff_ratio": 1.46
   },
   "equity_curve": [
     {
@@ -251,30 +251,42 @@
       "Symbol": "USDCHFm",
       "PnL_USD": -23.22,
       "Equity_USD": 9885.72
+    },
+    {
+      "Trade_No": 40,
+      "Symbol": "GBPUSDm",
+      "PnL_USD": 37.36,
+      "Equity_USD": 9923.08
+    },
+    {
+      "Trade_No": 41,
+      "Symbol": "EURUSDm",
+      "PnL_USD": 27.37,
+      "Equity_USD": 9950.45
     }
   ],
   "positions": [
     {
-      "Ticket": 628236717,
-      "Symbol": "GBPUSDm",
-      "Side": "SELL",
-      "Lots": 0.08,
-      "Entry": 1.2969400000000002,
-      "Current": 1.29275,
-      "SL": 1.29519,
-      "TP": 1.29227,
-      "PnL_USD": 33.52
+      "Ticket": 633809897,
+      "Symbol": "USDCADm",
+      "Side": "BUY",
+      "Lots": 0.13,
+      "Entry": 1.42824,
+      "Current": 1.4281,
+      "SL": 1.42567,
+      "TP": 1.43338,
+      "PnL_USD": -1.27
     },
     {
-      "Ticket": 628597874,
+      "Ticket": 633809935,
       "Symbol": "EURUSDm",
       "Side": "SELL",
-      "Lots": 0.07,
-      "Entry": 1.0834700000000002,
-      "Current": 1.08031,
-      "SL": 1.082,
-      "TP": 1.07956,
-      "PnL_USD": 22.12
+      "Lots": 0.1,
+      "Entry": 1.0795100000000002,
+      "Current": 1.07958,
+      "SL": 1.08145,
+      "TP": 1.07562,
+      "PnL_USD": -0.7
     }
   ]
 }
