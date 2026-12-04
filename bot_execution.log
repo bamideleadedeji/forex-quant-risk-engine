@@ -930,3 +930,11 @@
 2026-12-04 13:54:18,977 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = BLOCKED: High-impact CAD news (Employment Change) -> AdaptiveRisk=0.200% (DD=0.76% x1.00, Corr x0.80)
 2026-12-04 13:54:21,714 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = BLOCKED: High-impact USD news (Average Hourly Earnings m/m) -> AdaptiveRisk=0.200% (DD=0.76% x1.00, Corr x0.80)
 2026-12-04 13:54:21,717 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-04 14:09:47,447 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,950.45 | Equity: $9,932.05 | Peak: $10,014.72 (DD: 0.83%) | Open: 2/4
+2026-12-04 14:09:47,541 [INFO] GBPUSDm   | Bid: 1.29485   | Spread:  0.8p | HOLD (No setup (ADX=37.3, RSI=48.1, H4=BEAR))
+2026-12-04 14:09:51,794 [INFO] USDCHFm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = BLOCKED: High-impact USD news (Average Hourly Earnings m/m) -> AdaptiveRisk=0.200% (DD=0.83% x1.00, Corr x0.80)
+2026-12-04 14:09:51,865 [INFO] USDJPYm   | Bid: 161.043   | Spread:  1.0p | HOLD (No setup (ADX=11.0, RSI=57.0, H4=BULL))
+2026-12-04 14:09:54,231 [INFO] AUDUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = BLOCKED: High-impact USD news (Average Hourly Earnings m/m) -> AdaptiveRisk=0.200% (DD=0.83% x1.00, Corr x0.80)
+2026-12-04 14:09:54,324 [INFO] USDCADm   | Bid: 1.42691   | Spread:  1.6p | HOLD (No setup (ADX=19.6, RSI=52.3, H4=NEUTRAL))
+2026-12-04 14:09:56,905 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = BLOCKED: High-impact USD news (Average Hourly Earnings m/m) -> AdaptiveRisk=0.200% (DD=0.83% x1.00, Corr x0.80)
+2026-12-04 14:09:56,909 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
