@@ -994,3 +994,11 @@
 2026-12-04 16:30:41,345 [INFO] USDCADm   | Bid: 1.42092   | Spread:  1.6p | HOLD (No setup (ADX=25.3, RSI=25.9, H4=NEUTRAL))
 2026-12-04 16:30:41,412 [INFO] EURUSDm   | Bid: 1.08316   | Spread:  0.6p | HOLD (No setup (ADX=27.8, RSI=61.8, H4=BEAR))
 2026-12-04 16:30:41,413 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-04 16:46:01,050 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,901.31 | Equity: $9,901.31 | Peak: $10,014.72 (DD: 1.13%) | Open: 0/4
+2026-12-04 16:46:01,118 [INFO] GBPUSDm   | Bid: 1.29966   | Spread:  0.8p | HOLD (No setup (ADX=36.9, RSI=65.6, H4=BEAR))
+2026-12-04 16:46:01,157 [INFO] USDCHFm   | Bid: 0.85061   | Spread:  1.3p | HOLD (No setup (ADX=21.7, RSI=43.1, H4=BULL))
+2026-12-04 16:46:01,196 [INFO] USDJPYm   | Bid: 160.546   | Spread:  1.0p | HOLD (No setup (ADX=14.2, RSI=39.2, H4=BULL))
+2026-12-04 16:46:11,978 [INFO] AUDUSDm   | REJECTED BY RISK LAYER | Weekend/Friday Cutoff Filter = BLOCKED (Fri >=15:00 UTC) -> AdaptiveRisk=0.188% (DD=1.13% x0.75, Corr x1.00)
+2026-12-04 16:46:12,040 [INFO] USDCADm   | Bid: 1.42112   | Spread:  1.6p | HOLD (No setup (ADX=25.3, RSI=25.9, H4=NEUTRAL))
+2026-12-04 16:46:12,079 [INFO] EURUSDm   | Bid: 1.08373   | Spread:  0.6p | HOLD (No setup (ADX=27.8, RSI=61.8, H4=BEAR))
+2026-12-04 16:46:12,080 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
