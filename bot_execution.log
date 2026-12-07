@@ -1458,3 +1458,11 @@
 2026-12-06 17:12:21,321 [INFO] USDCADm   | REJECTED BY RISK LAYER | Weekend/Friday Cutoff Filter = BLOCKED (Fri >=15:00 UTC) -> AdaptiveRisk=0.188% (DD=1.13% x0.75, Corr x1.00)
 2026-12-06 17:12:21,388 [INFO] EURUSDm   | Bid: 1.08273   | Spread:  0.6p | HOLD (No setup (ADX=30.3, RSI=55.1, H4=BEAR))
 2026-12-06 17:12:21,389 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-07 09:46:33,235 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,901.31 | Equity: $9,901.31 | Peak: $10,014.72 (DD: 1.13%) | Open: 0/4
+2026-12-07 09:46:33,687 [INFO] GBPUSDm   | Bid: 1.30135   | Spread:  0.8p | HOLD (No setup (ADX=37.1, RSI=58.2, H4=BEAR))
+2026-12-07 09:46:45,468 [INFO] USDCHFm   | FILLED BUY 0.06 lots @ 0.85078 | SL: 0.84851 | TP: 0.85533 | Session/Weekend Filter = PASS (08:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.3p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = PASS (0/4) -> Correlation Guard = PASS (Same-Dir USD 0/2) -> Margin Guard = PASS -> AdaptiveRisk=0.188% (DD=1.13% x0.75, Corr x1.00)
+2026-12-07 09:46:45,651 [INFO] USDJPYm   | Bid: 160.466   | Spread:  1.0p | HOLD (No setup (ADX=19.7, RSI=46.5, H4=BULL))
+2026-12-07 09:46:51,932 [INFO] AUDUSDm   | FILLED SELL 0.07 lots @ 0.66028 | SL: 0.6624 | TP: 0.65605 | Session/Weekend Filter = PASS (08:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.9p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = PASS (1/4) -> Correlation Guard = PASS (Same-Dir USD 1/2) -> Margin Guard = PASS -> AdaptiveRisk=0.150% (DD=1.13% x0.75, Corr x0.80)
+2026-12-07 09:46:58,203 [INFO] USDCADm   | FILLED SELL 0.07 lots @ 1.42007 | SL: 1.42334 | TP: 1.41353 | Session/Weekend Filter = PASS (08:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.13%) -> Portfolio Cap = PASS (2/4) -> Correlation Guard = PASS (Same-Dir USD 0/2) -> Margin Guard = PASS -> AdaptiveRisk=0.169% (DD=1.13% x0.75, Corr x0.90)
+2026-12-07 09:46:58,594 [INFO] EURUSDm   | Bid: 1.0855299999999999 | Spread:  0.6p | HOLD (No setup (ADX=30.3, RSI=55.1, H4=BEAR))
+2026-12-07 09:46:58,699 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.

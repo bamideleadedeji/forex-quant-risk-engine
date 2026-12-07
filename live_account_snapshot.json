@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06 16:12:21 UTC",
+  "updated_utc": "2026-12-07 08:46:58 UTC",
   "login": 81908061,
   "server": "Exness-MT5Trial10",
   "balance": 9901.31,
@@ -277,5 +277,39 @@
       "Equity_USD": 9901.31
     }
   ],
-  "positions": []
+  "positions": [
+    {
+      "Ticket": 642429994,
+      "Symbol": "USDCHFm",
+      "Side": "BUY",
+      "Lots": 0.06,
+      "Entry": 0.85077,
+      "Current": 0.85072,
+      "SL": 0.84851,
+      "TP": 0.85533,
+      "PnL_USD": -0.35
+    },
+    {
+      "Ticket": 642430588,
+      "Symbol": "AUDUSDm",
+      "Side": "SELL",
+      "Lots": 0.07,
+      "Entry": 0.6602800000000001,
+      "Current": 0.66039,
+      "SL": 0.6624,
+      "TP": 0.65605,
+      "PnL_USD": -0.77
+    },
+    {
+      "Ticket": 642430889,
+      "Symbol": "USDCADm",
+      "Side": "SELL",
+      "Lots": 0.07,
+      "Entry": 1.4200700000000002,
+      "Current": 1.42023,
+      "SL": 1.42334,
+      "TP": 1.41353,
+      "PnL_USD": -0.79
+    }
+  ]
 }
