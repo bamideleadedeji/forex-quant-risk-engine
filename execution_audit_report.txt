@@ -1,20 +1,20 @@
 ========================================================================
 FOREX QUANT RISK ENGINE (FQRE v3.4) - EXECUTIVE PERFORMANCE AUDIT REPORT
 ========================================================================
-Generated UTC  : 2026-12-07 09:50:08 UTC
+Generated UTC  : 2026-12-07 10:05:38 UTC
 Account        : #81908061 (Exness-MT5Trial10)
-Balance / Eq   : $9,901.31 / $9,896.51
-Closed Trades  : 43 | Win Rate: 37.2% | Profit Factor: 0.88
-Net Realized   : $-98.69 | Expectancy: $-2.30/trade | Payoff: 1.49x
-Sharpe (Ann.)  : -1.67 | Max DD: 2.27%
-Trade Duration : Avg Win 33.5h vs Avg Loss 16.2h | Avg MFE: 30.4p | Avg MAE: 28.4p
+Balance / Eq   : $9,887.39 / $9,887.34
+Closed Trades  : 44 | Win Rate: 36.4% | Profit Factor: 0.87
+Net Realized   : $-112.61 | Expectancy: $-2.56/trade | Payoff: 1.52x
+Sharpe (Ann.)  : -1.86 | Max DD: 2.27%
+Trade Duration : Avg Win 33.5h vs Avg Loss 15.6h | Avg MFE: 29.8p | Avg MAE: 28.3p
 
---- POST-CALIBRATION REGIME (TRADES #37-#43) ---
-Calibrated Run : 7 trades | Win Rate: 42.9% | Profit Factor: 1.09 | Expectancy: $+1.23/trade | Net: $+8.58
+--- POST-CALIBRATION REGIME (TRADES #37-#44) ---
+Calibrated Run : 8 trades | Win Rate: 37.5% | Profit Factor: 0.95 | Expectancy: $-0.67/trade | Net: $-5.34
 
 --- PER-SYMBOL PERFORMANCE BREAKDOWN (ALL-TIME) ---
  Symbol  Trades  Wins  Losses  Win_Rate_%  Profit_Factor  Avg_PnL_$  Net_PnL_$
-GBPUSDm       6     4       2        66.7           6.47      48.07     288.41
+GBPUSDm       7     4       3        57.1           5.12      39.21     274.49
 USDCHFm       5     2       3        40.0           1.24       4.02      20.12
 USDJPYm       7     3       4        42.9           1.11       1.68      11.75
 AUDUSDm       5     2       3        40.0           0.96      -0.50      -2.51
@@ -28,12 +28,13 @@ EURUSDm       8     3       5        37.5           0.26     -27.51    -220.10
  RANGE_LOW_VOL       5     3       2        60.0           1.14       1.26       6.29
 TREND_HIGH_VOL       2     0       2         0.0           0.00     -29.14     -58.29
 RANGE_HIGH_VOL       5     0       5         0.0           0.00     -21.15    -105.76
- TREND_LOW_VOL      10     3       7        30.0           0.39     -11.86    -118.57
+ TREND_LOW_VOL      11     3       8        27.3           0.37     -12.04    -132.49
 
 --- SYMBOL x MARKET REGIME MATRIX (TICKET-LINKED AUDITED TRADES) ---
          Symbol_x_Regime  Trades  Wins  Losses  Win_Rate_%  Profit_Factor  Avg_PnL_$  Net_PnL_$
  GBPUSDm | RANGE_LOW_VOL       2     2       0       100.0          99.99      24.86      49.71
  EURUSDm | TREND_LOW_VOL       5     3       2        60.0           1.54       5.40      27.00
+ GBPUSDm | TREND_LOW_VOL       1     0       1         0.0           0.00     -13.92     -13.92
 USDCHFm | TREND_HIGH_VOL       1     0       1         0.0           0.00     -23.22     -23.22
  USDJPYm | TREND_LOW_VOL       1     0       1         0.0           0.00     -34.88     -34.88
  USDCHFm | TREND_LOW_VOL       1     0       1         0.0           0.00     -34.93     -34.93
