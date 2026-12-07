@@ -1490,3 +1490,11 @@
 2026-12-07 10:34:19,601 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (09:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.17%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.17% x0.75, Corr x0.80)
 2026-12-07 10:34:19,663 [INFO] EURUSDm   | Bid: 1.08533   | Spread:  0.6p | HOLD (No setup (ADX=28.8, RSI=67.6, H4=BEAR))
 2026-12-07 10:34:19,667 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-07 10:49:55,574 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,901.31 | Equity: $9,896.87 | Peak: $10,014.72 (DD: 1.18%) | Open: 4/4
+2026-12-07 10:50:01,481 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (09:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.18%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.18% x0.75, Corr x0.80)
+2026-12-07 10:50:01,530 [INFO] USDCHFm   | Bid: 0.85221   | Spread:  1.3p | HOLD (No setup (ADX=12.3, RSI=45.1, H4=BULL))
+2026-12-07 10:50:01,574 [INFO] USDJPYm   | Bid: 160.496   | Spread:  1.0p | HOLD (No setup (ADX=16.9, RSI=38.9, H4=BULL))
+2026-12-07 10:50:01,617 [INFO] AUDUSDm   | Bid: 0.65992   | Spread:  0.9p | HOLD (No setup (ADX=14.9, RSI=58.5, H4=BEAR))
+2026-12-07 10:50:03,900 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (09:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.18%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.18% x0.75, Corr x0.80)
+2026-12-07 10:50:03,944 [INFO] EURUSDm   | Bid: 1.08518   | Spread:  0.6p | HOLD (No setup (ADX=28.8, RSI=67.6, H4=BEAR))
+2026-12-07 10:50:03,944 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
