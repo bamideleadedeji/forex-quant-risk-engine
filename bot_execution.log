@@ -1562,3 +1562,11 @@
 2026-12-07 12:54:04,893 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (11:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.29%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.29% x0.75, Corr x0.80)
 2026-12-07 12:54:04,938 [INFO] EURUSDm   | Bid: 1.08728   | Spread:  0.6p | HOLD (No setup (ADX=33.2, RSI=72.4, H4=BEAR))
 2026-12-07 12:54:04,940 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-07 13:09:26,320 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,887.39 | Equity: $9,882.24 | Peak: $10,014.72 (DD: 1.32%) | Open: 4/4
+2026-12-07 13:09:29,047 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (0.8p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.32%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.32% x0.75, Corr x0.80)
+2026-12-07 13:09:29,122 [INFO] USDCHFm   | Bid: 0.85069   | Spread:  1.3p | HOLD (No setup (ADX=15.6, RSI=44.0, H4=BULL))
+2026-12-07 13:09:31,439 [INFO] USDJPYm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.0p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.32%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.32% x0.75, Corr x0.80)
+2026-12-07 13:09:31,503 [INFO] AUDUSDm   | Bid: 0.65989   | Spread:  0.9p | HOLD (No setup (ADX=17.4, RSI=59.3, H4=BEAR))
+2026-12-07 13:09:33,997 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (12:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.32%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.32% x0.75, Corr x0.80)
+2026-12-07 13:09:34,088 [INFO] EURUSDm   | Bid: 1.08684   | Spread:  0.6p | HOLD (No setup (ADX=35.6, RSI=72.7, H4=NEUTRAL))
+2026-12-07 13:09:34,090 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
