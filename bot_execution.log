@@ -1618,3 +1618,11 @@
 2026-12-07 14:43:44,473 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.17%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.17% x0.75, Corr x0.80)
 2026-12-07 14:43:46,741 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = BLOCKED: High-impact EUR news (ECB President-Designate Hernandez de Cos Speaks) -> AdaptiveRisk=0.150% (DD=1.17% x0.75, Corr x0.80)
 2026-12-07 14:43:46,744 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
+2026-12-07 14:59:10,384 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,887.39 | Equity: $9,898.68 | Peak: $10,014.72 (DD: 1.16%) | Open: 4/4
+2026-12-07 14:59:10,583 [INFO] GBPUSDm   | Bid: 1.29904   | Spread:  0.8p | HOLD (No setup (ADX=29.9, RSI=48.5, H4=NEUTRAL))
+2026-12-07 14:59:10,636 [INFO] USDCHFm   | Bid: 0.85264   | Spread:  1.3p | HOLD (No setup (ADX=17.0, RSI=49.4, H4=BULL))
+2026-12-07 14:59:17,128 [INFO] USDJPYm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.0p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.16%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.16% x0.75, Corr x0.80)
+2026-12-07 14:59:17,289 [INFO] AUDUSDm   | Bid: 0.65891   | Spread:  0.9p | HOLD (No setup (ADX=16.8, RSI=49.6, H4=BEAR))
+2026-12-07 14:59:19,443 [INFO] USDCADm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = PASS -> Spread Filter = PASS (1.6p <= 2.2p) -> Drawdown Guard = PASS (HWM DD 1.16%) -> Portfolio Cap = BLOCKED (Open: 4/4) -> AdaptiveRisk=0.150% (DD=1.16% x0.75, Corr x0.80)
+2026-12-07 14:59:21,610 [INFO] EURUSDm   | REJECTED BY RISK LAYER | Session/Weekend Filter = PASS (13:00 UTC) -> News Filter = BLOCKED: High-impact EUR news (ECB President-Designate Hernandez de Cos Speaks) -> AdaptiveRisk=0.150% (DD=1.16% x0.75, Corr x0.80)
+2026-12-07 14:59:21,614 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
