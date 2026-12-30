@@ -67,7 +67,7 @@ jobs:
           "Server=$env:EXNESS_MT5_SERVER" | Out-File -FilePath $configPath -Encoding ascii -Append
           "EnableNews=0" | Out-File -FilePath $configPath -Encoding ascii -Append
           Start-Process -FilePath $mt5Path -ArgumentList "/config:`"$configPath`" /portable"
-          Start-Sleep -Seconds 30
+          Start-Sleep -Seconds 60
           python multi_forex_quant_bot.py
 
       - name: Sync Live Telemetry & Audit Logs to GitHub
