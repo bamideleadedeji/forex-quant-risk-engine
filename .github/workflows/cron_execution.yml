@@ -34,41 +34,61 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Download & Install Exness MT5 Terminal
-        shell: powershell
-        run: |
-          $url = "https://download.mql5.com/cdn/web/exness.technologies.ltd/mt5/exness5setup.exe"
-          curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o "exness5setup.exe"
-          if (-not (Test-Path "exness5setup.exe")) { throw "Download failed: exness5setup.exe not found" }
-          Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
-          Start-Sleep -Seconds 10
+      - name: Restore Cached Exness MT5 Terminal
+        id: cache-mt5
+        uses: actions/cache@v4
+        with:
+          path: C:\MT5_Cloud
+          key: exness-mt5-portable-v1-${{ secrets.EXNESS_MT5_SERVER }}
 
-      - name: Configure Headless Startup & Execute Quant Engine
+      - name: Install & Pre-Seed Portable Exness MT5 Terminal
+        shell: powershell
+        env:
+          EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
+          EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
+          EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
+        run: |
+          if (-not (Test-Path "C:\MT5_Cloud\terminal64.exe")) {
+            $url = "https://mql5.com"
+            curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o "exness5setup.exe"
+            Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
+            Start-Sleep -Seconds 8
+            $installed = Get-ChildItem -Path "C:\Program Files" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty DirectoryName -First 1
+            if (-not $installed) { throw "terminal64.exe not found after install" }
+            New-Item -ItemType Directory -Path "C:\MT5_Cloud" -Force | Out-Null
+            Copy-Item -Path "$installed\*" -Destination "C:\MT5_Cloud" -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path "C:\MT5_Cloud\config" -Force | Out-Null
+          $ini = @(
+            "[Common]",
+            "Login=$env:EXNESS_MT5_LOGIN",
+            "Password=$env:EXNESS_MT5_PASSWORD",
+            "Server=$env:EXNESS_MT5_SERVER",
+            "KeepPrivate=1",
+            "NewsEnable=0",
+            "CertInstall=1",
+            "[Experts]",
+            "AllowLiveTrading=1",
+            "Enabled=1"
+          ) -join "`r`n"
+          [IO.File]::WriteAllText("C:\MT5_Cloud\config\common.ini", $ini, [Text.Encoding]::ASCII)
+          [IO.File]::WriteAllText("C:\MT5_Cloud\startup.ini", $ini, [Text.Encoding]::ASCII)
+          Start-Process -FilePath "C:\MT5_Cloud\terminal64.exe" -ArgumentList "/portable /config:C:\MT5_Cloud\startup.ini" -WorkingDirectory "C:\MT5_Cloud"
+          Start-Sleep -Seconds 30
+
+      - name: Execute Quant Engine & Sync Telemetry
         shell: powershell
         env:
           PYTHONIOENCODING: "utf-8"
+          MT5_PATH: "C:\\MT5_Cloud\\terminal64.exe"
           EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
           EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
-          MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
           EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
+          MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          $mt5Path = Get-ChildItem -Path "C:\Program Files" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName -First 1
-          if (-not $mt5Path) { throw "terminal64.exe not found after install" }
-          $env:MT5_PATH = $mt5Path
-          Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
-          Start-Sleep -Seconds 3
-          $mt5Dir = Split-Path -Path $mt5Path -Parent
-          $configPath = Join-Path -Path $mt5Dir -ChildPath "config.ini"
-          "[Common]" | Out-File -FilePath $configPath -Encoding ascii
-          "Login=$env:EXNESS_MT5_LOGIN" | Out-File -FilePath $configPath -Encoding ascii -Append
-          "Password=$env:EXNESS_MT5_PASSWORD" | Out-File -FilePath $configPath -Encoding ascii -Append
-          "Server=$env:EXNESS_MT5_SERVER" | Out-File -FilePath $configPath -Encoding ascii -Append
-          "EnableNews=0" | Out-File -FilePath $configPath -Encoding ascii -Append
-          Start-Process -FilePath $mt5Path -ArgumentList "/config:`"$configPath`""
-          Start-Sleep -Seconds 35
           python multi_forex_quant_bot.py
 
       - name: Sync Live Telemetry & Audit Logs to GitHub
@@ -81,7 +101,7 @@ jobs:
           git pull --rebase --autostash origin master; git add -f live_account_snapshot.json trade_log.csv fqre_rich_audit.csv bot_execution.log execution_audit_report.txt *> $null
           $changes = git diff --cached --name-only
           if ($changes) {
-            git commit -m "chore(telemetry): automated London/NY session MT5 snapshot sync" *> $null
+            git commit -m "chore(telemetry): automated cloud MT5 snapshot sync" *> $null
             git push origin master
           }
           exit 0
