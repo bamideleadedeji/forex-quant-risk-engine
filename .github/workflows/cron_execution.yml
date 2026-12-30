@@ -49,6 +49,7 @@ jobs:
           PYTHONIOENCODING: "utf-8"
           EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
           EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
+          MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
           EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

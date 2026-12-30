@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 from datetime import datetime, timezone
 import pandas as pd
@@ -63,8 +63,8 @@ def run_fqre_cycle():
     risk_cfg = cfg["risk"]
     now_utc = datetime.now(timezone.utc)
 
-    if not connect_mt5_with_retry(cfg, wait_seconds=15):
-        logger.warning("MT5 terminal not connected after 15s wait. Exiting cycle cleanly.")
+    if not connect_mt5_with_retry(cfg, wait_seconds=60):
+        logger.warning("MT5 terminal not connected after 60s wait. Exiting cycle cleanly.")
         return
 
     acc = mt5.account_info()
