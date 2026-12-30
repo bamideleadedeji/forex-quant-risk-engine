@@ -67,8 +67,8 @@ jobs:
           "Password=$env:EXNESS_MT5_PASSWORD" | Out-File -FilePath $configPath -Encoding ascii -Append
           "Server=$env:EXNESS_MT5_SERVER" | Out-File -FilePath $configPath -Encoding ascii -Append
           "EnableNews=0" | Out-File -FilePath $configPath -Encoding ascii -Append
-          # mt5.initialize launches terminal64 directly
-          # 60s retry handled inside connect_mt5_with_retry
+          Start-Process -FilePath $mt5Path -ArgumentList "/config:`"$configPath`""
+          Start-Sleep -Seconds 35
           python multi_forex_quant_bot.py
 
       - name: Sync Live Telemetry & Audit Logs to GitHub
