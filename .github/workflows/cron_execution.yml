@@ -49,7 +49,7 @@ jobs:
           EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
         run: |
           if (-not (Test-Path "C:\MT5_Cloud\terminal64.exe")) {
-            $url = "https://mql5.com"
+            $url = "https://https://mql5.com"
             curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o "exness5setup.exe"
             Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
             Start-Sleep -Seconds 8
