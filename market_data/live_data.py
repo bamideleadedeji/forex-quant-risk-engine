@@ -1,22 +1,28 @@
-﻿import time
+import time
 import pandas as pd
 import MetaTrader5 as mt5
 
 
-def connect_mt5_with_retry(cfg: dict, wait_seconds: int = 15) -> bool:
+def connect_mt5_with_retry(cfg: dict, wait_seconds: int = 60) -> bool:
     acc_cfg = cfg["account"]
+    login_id = int(acc_cfg["login"])
+    pwd = cfg.get("mt5_password", "")
+    srv = acc_cfg["server"]
     ok = mt5.initialize(
         path=acc_cfg["mt5_path"],
-        login=int(acc_cfg["login"]),
-        password=cfg["mt5_password"],
-        server=acc_cfg["server"],
-    ) if cfg.get("mt5_password") else mt5.initialize()
+        login=login_id,
+        password=pwd,
+        server=srv,
+        timeout=60000,
+    ) if pwd else mt5.initialize()
     if not ok:
         return False
-    for _ in range(wait_seconds):
+    for attempt in range(wait_seconds):
         term = mt5.terminal_info()
         if term and term.connected and term.trade_allowed:
             return True
+        if pwd and attempt in (10, 25, 40):
+            mt5.login(login=login_id, password=pwd, server=srv, timeout=30000)
         time.sleep(1)
     return False
 
