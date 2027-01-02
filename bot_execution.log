@@ -1642,3 +1642,11 @@
 2026-12-30 14:36:18,711 [WARNING] MT5 terminal not connected after 60s wait. Exiting cycle cleanly.
 2026-12-30 15:01:32,922 [WARNING] MT5 terminal not connected after 60s wait. Exiting cycle cleanly.
 2027-01-02 11:35:20,778 [WARNING] MT5 terminal not connected after 60s wait. Exiting cycle cleanly.
+2027-01-02 12:41:30,015 [INFO] [FQRE v3.4] Account #81908061 | Balance: $9,907.63 | Equity: $9,907.63 | Peak: $10,014.72 (DD: 1.07%) | Open: 0/4
+2027-01-02 12:41:31,097 [INFO] GBPUSDm   | REJECTED BY RISK LAYER | Weekend/Friday Cutoff Filter = BLOCKED (Fri >=15:00 UTC) -> AdaptiveRisk=0.188% (DD=1.07% x0.75, Corr x1.00)
+2027-01-02 12:41:32,041 [INFO] USDCHFm   | REJECTED BY RISK LAYER | Weekend/Friday Cutoff Filter = BLOCKED (Fri >=15:00 UTC) -> AdaptiveRisk=0.188% (DD=1.07% x0.75, Corr x1.00)
+2027-01-02 12:41:32,803 [INFO] USDJPYm   | Bid: 162.959   | Spread:  2.6p | HOLD (No setup (ADX=32.6, RSI=74.7, H4=BULL))
+2027-01-02 12:41:33,591 [INFO] AUDUSDm   | Bid: 0.64703   | Spread:  0.9p | HOLD (No setup (ADX=14.2, RSI=41.4, H4=BEAR))
+2027-01-02 12:41:34,471 [INFO] USDCADm   | REJECTED BY RISK LAYER | Weekend/Friday Cutoff Filter = BLOCKED (Fri >=15:00 UTC) -> AdaptiveRisk=0.188% (DD=1.07% x0.75, Corr x1.00)
+2027-01-02 12:41:35,236 [INFO] EURUSDm   | Bid: 1.05408   | Spread:  0.6p | HOLD (No setup (ADX=43.0, RSI=24.0, H4=BEAR))
+2027-01-02 12:41:35,236 [INFO] [COMPLETE] FQRE v3.4 dual-regime cycle finished cleanly.
