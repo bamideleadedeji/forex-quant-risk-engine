@@ -39,13 +39,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: C:\MT5_Cloud
-          key: exness-mt5-portable-v1-${{ secrets.EXNESS_MT5_SERVER }}
+          key: exness-mt5-portable-v2-Exness-MT5Trial10
 
       - name: Install & Pre-Seed Portable Exness MT5 Terminal
         shell: powershell
         env:
           EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
-          EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
+          EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
           EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
         run: |
           if (-not (Test-Path "C:\MT5_Cloud\terminal64.exe")) {
@@ -61,9 +61,9 @@ jobs:
           New-Item -ItemType Directory -Path "C:\MT5_Cloud\config" -Force | Out-Null
           $ini = @(
             "[Common]",
-            "Login=$env:EXNESS_MT5_LOGIN",
+            "Login=81908061",
             "Password=$env:EXNESS_MT5_PASSWORD",
-            "Server=$env:EXNESS_MT5_SERVER",
+            "Server=Exness-MT5Trial10",
             "KeepPrivate=1",
             "NewsEnable=0",
             "CertInstall=1",
@@ -73,7 +73,9 @@ jobs:
           ) -join "`r`n"
           [IO.File]::WriteAllText("C:\MT5_Cloud\config\common.ini", $ini, [Text.Encoding]::ASCII)
           [IO.File]::WriteAllText("C:\MT5_Cloud\startup.ini", $ini, [Text.Encoding]::ASCII)
-          Start-Process -FilePath "C:\MT5_Cloud\terminal64.exe" -ArgumentList "/portable /config:C:\MT5_Cloud\startup.ini" -WorkingDirectory "C:\MT5_Cloud"
+          $action = New-ScheduledTaskAction -Execute "C:\MT5_Cloud\terminal64.exe" -Argument "/portable /config:C:\MT5_Cloud\startup.ini" -WorkingDirectory "C:\MT5_Cloud"
+Register-ScheduledTask -TaskName "StartMT5Interactive" -Action $action -User "runneradmin" -RunLevel Highest -Force | Out-Null
+Start-ScheduledTask -TaskName "StartMT5Interactive"
           Start-Sleep -Seconds 30
 
       - name: Execute Quant Engine & Sync Telemetry
@@ -82,9 +84,9 @@ jobs:
           PYTHONIOENCODING: "utf-8"
           MT5_PATH: "C:\\MT5_Cloud\\terminal64.exe"
           EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
-          EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
+          EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
           EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
-          MT5_PASSWORD: ${{ secrets.EXNESS_MT5_PASSWORD }}
+          MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
