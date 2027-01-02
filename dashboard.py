@@ -82,7 +82,7 @@ except Exception:
 if live_mt5 is None and os.path.exists(snapshot_path):
     with open(snapshot_path, "r", encoding="utf-8") as f:
         live_mt5 = json.load(f)
-    mode_banner = f"[CLOUD SYNC] GITHUB-SYNCED MT5 TELEMETRY - Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')}"
+    mode_banner = f"[CLOUD SYNC] GITHUB-SYNCED MT5 TELEMETRY - Account #{live_mt5['login']} ({live_mt5['server']}) | Last Synced: {live_mt5.get('updated_utc', 'N/A')} | Schedule: Mon-Fri 08:02-12:02 & 13:02-20:02 UTC (London/NY H1)"
     if live_mt5.get("equity_curve"):
         eq_curve_df = pd.DataFrame(live_mt5["equity_curve"])
         if {"Symbol", "PnL_USD"}.issubset(eq_curve_df.columns):
