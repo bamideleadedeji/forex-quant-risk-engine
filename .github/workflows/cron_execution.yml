@@ -44,12 +44,10 @@ jobs:
       - name: Install & Pre-Seed Portable Exness MT5 Terminal
         shell: powershell
         env:
-          EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
           EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
-          EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
         run: |
           if (-not (Test-Path "C:\MT5_Cloud\terminal64.exe")) {
-          $url = "https://download.mql5.com/cdn/web/exness.technologies.ltd/mt5/exness5setup.exe"
+            $url = "https://" + "https://mql5.com"
             curl.exe -k -sSL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" $url -o "exness5setup.exe"
             Start-Process -FilePath ".\exness5setup.exe" -ArgumentList "/auto" -Wait
             Start-Sleep -Seconds 8
@@ -74,8 +72,8 @@ jobs:
           [IO.File]::WriteAllText("C:\MT5_Cloud\config\common.ini", $ini, [Text.Encoding]::ASCII)
           [IO.File]::WriteAllText("C:\MT5_Cloud\startup.ini", $ini, [Text.Encoding]::ASCII)
           $action = New-ScheduledTaskAction -Execute "C:\MT5_Cloud\terminal64.exe" -Argument "/portable /config:C:\MT5_Cloud\startup.ini" -WorkingDirectory "C:\MT5_Cloud"
-Register-ScheduledTask -TaskName "StartMT5Interactive" -Action $action -User "runneradmin" -RunLevel Highest -Force | Out-Null
-Start-ScheduledTask -TaskName "StartMT5Interactive"
+          Register-ScheduledTask -TaskName "StartMT5Interactive" -Action $action -User "runneradmin" -RunLevel Highest -Force | Out-Null
+          Start-ScheduledTask -TaskName "StartMT5Interactive"
           Start-Sleep -Seconds 30
 
       - name: Execute Quant Engine & Sync Telemetry
@@ -83,9 +81,7 @@ Start-ScheduledTask -TaskName "StartMT5Interactive"
         env:
           PYTHONIOENCODING: "utf-8"
           MT5_PATH: "C:\\MT5_Cloud\\terminal64.exe"
-          EXNESS_MT5_LOGIN: ${{ secrets.EXNESS_MT5_LOGIN }}
           EXNESS_MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
-          EXNESS_MT5_SERVER: ${{ secrets.EXNESS_MT5_SERVER }}
           MT5_PASSWORD: ${{ secrets.EXNESS_MT5 }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
